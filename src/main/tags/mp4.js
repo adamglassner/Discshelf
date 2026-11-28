@@ -29,7 +29,7 @@ function* boxes(buf, start, end) {
 function parseIlst(buf, start, end, tags) {
   for (const item of boxes(buf, start, end)) {
     if (item.type === '----') {
-      // Freeform: mean / name / data (Discshelf keeps RATING and LOVED here).
+      // Freeform: mean / name / data (DiscHawk keeps RATING and LOVED here).
       let name = '';
       let value = '';
       for (const c of boxes(buf, item.start, item.end)) {

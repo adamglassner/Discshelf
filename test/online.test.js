@@ -85,8 +85,8 @@ const fetch = async (url) => {
   await assert.rejects(online.downloadImage('http://insecure.test/a.jpg'), /https/);
 
   // Get Info edits are kept in the library and survive a rescan of a changed file.
-  const data = fs.mkdtempSync(path.join(os.tmpdir(), 'discshelf-edit-'));
-  const music = fs.mkdtempSync(path.join(os.tmpdir(), 'discshelf-music-'));
+  const data = fs.mkdtempSync(path.join(os.tmpdir(), 'dischawk-edit-'));
+  const music = fs.mkdtempSync(path.join(os.tmpdir(), 'dischawk-music-'));
   try {
     fs.copyFileSync(path.join(__dirname, 'fixtures', 'test.flac'), path.join(music, 'a.flac'));
     const lib = new Library(data);

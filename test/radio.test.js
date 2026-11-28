@@ -30,7 +30,7 @@ const station = (o) => ({
     return { ok: false, status: 404, json: async () => ({}) };
   };
 
-  const rb = new RadioBrowser(fetch, 'Discshelf/test');
+  const rb = new RadioBrowser(fetch, 'DiscHawk/test');
   const r = await rb.search({ tag: 'rock', countryCode: 'US', limit: 10 });
   assert.deepStrictEqual(r.stations.map((s) => s.name), ['Rock FM', 'AAC+ Jazz'], 'HLS, WMA and duplicates are left out');
   assert.strictEqual(r.stations[0].url, 'https://x/stream');
@@ -39,7 +39,7 @@ const station = (o) => ({
   const searchCall = calls.find((c) => c.url.includes('/stations/search'));
   assert.ok(searchCall.url.includes('countrycode=US') && searchCall.url.includes('tag=rock') && searchCall.url.includes('hidebroken=true'));
   assert.ok(!calls.some((c) => c.url.includes('evil.example.com')), 'only radio-browser.info servers are used');
-  assert.ok(calls.every((c) => c.ua === 'Discshelf/test'), 'every request says who is asking');
+  assert.ok(calls.every((c) => c.ua === 'DiscHawk/test'), 'every request says who is asking');
 
   const countries = await rb.countries();
   assert.deepStrictEqual(countries.map((c) => c.code), ['AT', 'US'], 'sorted by name, tiny countries left out');

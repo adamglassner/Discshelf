@@ -273,7 +273,7 @@ window.DSModules.albums = (ctx) => {
       else { const al = albumFromCard(e.target); if (al) ids = al.ids; }
       if (!ids) return;
       e.dataTransfer.effectAllowed = 'copy';
-      e.dataTransfer.setData('application/x-discshelf-ids', JSON.stringify(ids));
+      e.dataTransfer.setData('application/x-dischawk-ids', JSON.stringify(ids));
     });
     view.addEventListener('dblclick', (e) => {
       const row = e.target.closest('.al-row');

@@ -251,7 +251,7 @@ window.DSModules.artists = (ctx) => {
       const it = e.target.closest('.ar-item');
       if (!it) return;
       e.dataTransfer.effectAllowed = 'copy';
-      e.dataTransfer.setData('application/x-discshelf-ids', JSON.stringify(shown[parseInt(it.dataset.i, 10)].ids));
+      e.dataTransfer.setData('application/x-dischawk-ids', JSON.stringify(shown[parseInt(it.dataset.i, 10)].ids));
     });
     list.addEventListener('keydown', (e) => {
       const i = shown.findIndex((a) => a.key === selectedKey);

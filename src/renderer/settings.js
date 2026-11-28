@@ -38,7 +38,7 @@ window.DSModules.settings = (ctx) => {
 
   function lastfmHtml() {
     if (!lf.hasKeys) {
-      return `<p class="set-hint">This copy of Discshelf doesn’t have a Last.fm API key built in yet. If you have one (from <a href="https://www.last.fm/api/account/create">last.fm/api/account/create</a>), enter it here:</p>
+      return `<p class="set-hint">This copy of DiscHawk doesn’t have a Last.fm API key built in yet. If you have one (from <a href="https://www.last.fm/api/account/create">last.fm/api/account/create</a>), enter it here:</p>
         <div class="set-keys">
           <label class="gi-field"><span>API key</span><input type="text" id="lf-key" spellcheck="false" autocomplete="off"></label>
           <label class="gi-field"><span>Shared secret</span><input type="password" id="lf-secret" spellcheck="false" autocomplete="off"></label>
@@ -46,7 +46,7 @@ window.DSModules.settings = (ctx) => {
         </div>`;
     }
     if (lf.authorizing) {
-      return `<div class="set-row"><span class="set-text"><span class="set-label"><span class="spinner"></span> Waiting for you to allow Discshelf on Last.fm…</span>
+      return `<div class="set-row"><span class="set-text"><span class="set-label"><span class="spinner"></span> Waiting for you to allow DiscHawk on Last.fm…</span>
         <span class="set-hint">A Last.fm page opened in your browser. Click “Yes, allow access” there, then come back here.</span></span>
         <button type="button" class="btn" id="lf-cancel">Cancel</button></div>`;
     }
@@ -89,7 +89,7 @@ window.DSModules.settings = (ctx) => {
           <div class="set-row"><span class="set-text"><span class="set-label">Accent color</span>
             <span class="set-hint">Used for buttons, the seek bar and the song that’s playing.</span></span>
             <div class="swatches" role="radiogroup">${ctx.colors.ACCENTS.map(([c, label]) => `<button type="button" class="swatch${c ? '' : ' theme'}" role="radio" data-accent="${c}" aria-checked="${(s.accent || '') === c}" title="${label}" style="${c ? `--sw:${c}` : ''}"></button>`).join('')}</div></div>
-          ${toggle('set-albumcolors', !!s.albumColors, 'Album colors', 'Tint Discshelf with the colors of the album that’s playing.')}
+          ${toggle('set-albumcolors', !!s.albumColors, 'Album colors', 'Tint DiscHawk with the colors of the album that’s playing.')}
         </section>
 
         <section class="set-card">
@@ -99,7 +99,7 @@ window.DSModules.settings = (ctx) => {
             <button type="button" class="btn" id="set-addfolder">${I.plus}<span>Add folder…</span></button>
             <button type="button" class="btn" id="set-rescan">Rescan now</button>
           </div>
-          ${toggle('set-rescanstart', s.rescanOnStart !== false, 'Look for new music when Discshelf starts', 'Adds new songs and drops deleted ones from your music folders.')}
+          ${toggle('set-rescanstart', s.rescanOnStart !== false, 'Look for new music when DiscHawk starts', 'Adds new songs and drops deleted ones from your music folders.')}
           <p class="set-hint">${plural(state.tracks.length, 'song', 'songs')} in ${plural(ctx.albums.all().length, 'album', 'albums')}.</p>
         </section>
 
@@ -114,7 +114,7 @@ window.DSModules.settings = (ctx) => {
             <span class="set-hint" id="set-level-hint">${levelHint()}</span></span>
             ${seg('level', s.leveling || 'off', [['off', 'Off'], ['track', 'Songs'], ['album', 'Albums']])}</div>
           ${toggle('set-lyricsonline', s.lyricsOnline !== false, 'Look up lyrics online', 'Uses LRCLIB (lrclib.net) when a song has no lyrics in its file or a .lrc file next to it. Only the artist, title, album and length are sent.')}
-          ${toggle('set-resume', s.resumeOnStart !== false, 'Pick up where I left off', 'When Discshelf starts, the last song is ready to play from where you stopped.')}
+          ${toggle('set-resume', s.resumeOnStart !== false, 'Pick up where I left off', 'When DiscHawk starts, the last song is ready to play from where you stopped.')}
         </section>
 
         <section class="set-card">
@@ -139,10 +139,10 @@ window.DSModules.settings = (ctx) => {
           <h2>About</h2>
           <div class="set-about">
             <img src="../assets/icon.png" alt="" width="56" height="56">
-            <div><div class="set-label">Discshelf ${esc(state.info.version || '')}</div>
+            <div><div class="set-label">DiscHawk ${esc(state.info.version || '')}</div>
             <div class="set-hint">© ${new Date().getFullYear()} Bytehawk Studio</div></div>
           </div>
-          ${toggle('set-checkupdates', s.checkUpdates !== false, 'Check for updates', 'Asks GitHub for the latest version when Discshelf starts. Updates are installed from the Bytehawk Studio Launcher.')}
+          ${toggle('set-checkupdates', s.checkUpdates !== false, 'Check for updates', 'Asks GitHub for the latest version when DiscHawk starts. Updates are installed from the Bytehawk Studio Launcher.')}
           <div class="set-buttons">
             <button type="button" class="btn" id="set-version">Version &amp; what’s new</button>
             <button type="button" class="btn" id="set-shortcuts">Keyboard shortcuts</button>

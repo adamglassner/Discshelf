@@ -8,7 +8,7 @@ const on = (channel) => (fn) => {
   return () => ipcRenderer.removeListener(channel, handler);
 };
 
-contextBridge.exposeInMainWorld('discshelf', {
+contextBridge.exposeInMainWorld('dischawk', {
   info: () => ipcRenderer.invoke('app:info'),
   getSettings: () => ipcRenderer.invoke('settings:get'),
   setSettings: (patch) => ipcRenderer.invoke('settings:set', patch),

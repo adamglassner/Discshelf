@@ -1,5 +1,5 @@
 'use strict';
-// Discshelf main process: window, menus, the discshelf:// protocol for audio and artwork, and IPC.
+// DiscHawk main process: window, menus, the dischawk:// protocol for audio and artwork, and IPC.
 const { app, BrowserWindow, ipcMain, dialog, Menu, shell, protocol, nativeTheme, screen, net, clipboard, safeStorage } = require('electron');
 const fs = require('fs');
 const path = require('path');
@@ -13,16 +13,26 @@ const { RadioBrowser, icyStripper, firstPlaylistUrl, resolveStation } = require(
 const { Lyrics } = require('./lyrics');
 
 const SMOKE_TEST = process.argv.includes('--smoke-test');
+// The Windows app ID keeps its original (Discshelf) value so installs, taskbar pins and the
+// installer's upgrade check carry over to DiscHawk.
 const APP_ID = 'com.bytehawkstudio.discshelf';
 
-app.setName('Discshelf');
+app.setName('DiscHawk');
 // --data-dir=<folder> keeps the library somewhere else (used by tests and the release smoke test).
 const dataDirArg = process.argv.find((a) => a.startsWith('--data-dir='));
 if (dataDirArg) app.setPath('userData', path.resolve(dataDirArg.slice('--data-dir='.length)));
+else {
+  // DiscHawk was called Discshelf before 0.7.0: bring the library, playlists, settings and artwork over once.
+  const now = app.getPath('userData');
+  const old = path.join(app.getPath('appData'), 'Discshelf');
+  if (!fs.existsSync(path.join(now, 'settings.json')) && fs.existsSync(old) && path.resolve(old).toLowerCase() !== path.resolve(now).toLowerCase()) {
+    try { fs.cpSync(old, now, { recursive: true, errorOnExist: false, force: false }); } catch (err) { console.error('Couldn’t copy the Discshelf data:', err.message); }
+  }
+}
 if (process.platform === 'win32') app.setAppUserModelId(APP_ID);
 
 protocol.registerSchemesAsPrivileged([
-  { scheme: 'discshelf', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true, corsEnabled: true } },
+  { scheme: 'dischawk', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true, corsEnabled: true } },
 ]);
 
 if (!SMOKE_TEST && !app.requestSingleInstanceLock()) {
@@ -38,7 +48,7 @@ let lastfm = null;
 let radio = null;
 let lyrics = null;
 let radioStream = null; // AbortController of the station being played (one at a time)
-const userAgent = () => `Discshelf/${app.getVersion()} (Bytehawk Studio; https://github.com/adamglassner/discshelf)`;
+const userAgent = () => `DiscHawk/${app.getVersion()} (Bytehawk Studio; https://github.com/adamglassner/DiscHawk)`;
 
 /** Relays a radio station to the player: follows playlists, strips ICY metadata, reports song titles. */
 async function serveRadio(url) {
@@ -85,8 +95,11 @@ const builtInLastfmKeys = (() => {
     const k = JSON.parse(fs.readFileSync(path.join(__dirname, 'lastfm-key.json'), 'utf8'));
     if (k.apiKey && k.secret) return k;
   } catch { /* not built in */ }
-  if (process.env.DISCSHELF_LASTFM_KEY && process.env.DISCSHELF_LASTFM_SECRET) {
-    return { apiKey: process.env.DISCSHELF_LASTFM_KEY, secret: process.env.DISCSHELF_LASTFM_SECRET };
+  const env = process.env;
+  const key = env.DISCHAWK_LASTFM_KEY || env.DISCSHELF_LASTFM_KEY;
+  const secret = env.DISCHAWK_LASTFM_SECRET || env.DISCSHELF_LASTFM_SECRET;
+  if (key && secret) {
+    return { apiKey: key, secret };
   }
   return null;
 })();
@@ -231,7 +244,7 @@ async function serveFile(file, request) {
 }
 
 function registerProtocol() {
-  protocol.handle('discshelf', async (request) => {
+  protocol.handle('dischawk', async (request) => {
     const url = new URL(request.url);
     const name = decodeURIComponent(url.pathname.replace(/^\/+/, ''));
     if (url.host === 'media') {
@@ -276,7 +289,7 @@ function createWindow() {
     ...initialBounds(),
     minWidth: 860,
     minHeight: 540,
-    title: 'Discshelf',
+    title: 'DiscHawk',
     show: false,
     backgroundColor: dark ? '#1b1c1f' : '#f4f4f2',
     icon: path.join(__dirname, '..', 'assets', 'icon.png'),
@@ -327,7 +340,7 @@ function runSmokeTest() {
     try {
       await new Promise((r) => setTimeout(r, 1500));
       const ok = await win.webContents.executeJavaScript(
-        "!!(window.__discshelfReady && document.querySelector('#tracklist') && document.querySelector('#player'))",
+        "!!(window.__dischawkReady && document.querySelector('#tracklist') && document.querySelector('#player'))",
       );
       clearTimeout(timeout);
       if (!ok) return fail('UI did not render');
@@ -418,13 +431,13 @@ function buildMenu(name) {
       { label: 'Crossfade & Volume Leveling…', click: () => command('settings', 'playback') },
     ],
     help: [
-      { label: 'What’s New in Discshelf', click: () => command('whatsNew') },
+      { label: 'What’s New in DiscHawk', click: () => command('whatsNew') },
       { label: 'Check for Updates…', click: () => command('checkUpdates') },
       { type: 'separator' },
       { label: 'Keyboard Shortcuts', click: () => command('shortcuts') },
       { label: 'Open Data Folder', click: () => shell.openPath(app.getPath('userData')) },
       { type: 'separator' },
-      { label: 'About Discshelf', click: () => command('about') },
+      { label: 'About DiscHawk', click: () => command('about') },
     ],
   };
   return Menu.buildFromTemplate(menus[name] || []);
@@ -492,9 +505,14 @@ function registerIpc() {
     try { return await fs.promises.readFile(path.join(app.getAppPath(), 'CHANGELOG.md'), 'utf8'); } catch { return ''; }
   });
   ipcMain.handle('app:checkUpdate', async () => {
-    const res = await net.fetch('https://api.github.com/repos/adamglassner/discshelf/releases/latest', {
-      headers: { Accept: 'application/vnd.github+json', 'User-Agent': userAgent() },
-    });
+    // The repo was "Discshelf" before the rename; GitHub redirects the old name, so try both.
+    let res;
+    for (const repo of ['DiscHawk', 'Discshelf']) {
+      res = await net.fetch(`https://api.github.com/repos/adamglassner/${repo}/releases/latest`, {
+        headers: { Accept: 'application/vnd.github+json', 'User-Agent': userAgent() },
+      });
+      if (res.status !== 404) break;
+    }
     if (!res.ok) throw new Error(`GitHub answered ${res.status}`);
     const r = await res.json();
     const asset = (r.assets || []).find((a) => /Setup\.exe$/i.test(a.name));
@@ -912,7 +930,7 @@ app.whenReady().then(() => {
   registerProtocol();
   registerIpc();
   createWindow();
-  // Pick up music added to the watched folders while Discshelf was closed.
+  // Pick up music added to the watched folders while DiscHawk was closed.
   if (settings.rescanOnStart && library.folders.length && !SMOKE_TEST) {
     win.webContents.once('did-finish-load', () => setTimeout(() => library.scan(), 1500));
   }

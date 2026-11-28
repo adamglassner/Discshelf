@@ -8,8 +8,8 @@ const assert = require('assert');
 const { Library } = require('../src/main/library');
 
 (async () => {
-  const data = fs.mkdtempSync(path.join(os.tmpdir(), 'discshelf-lib-'));
-  const music = fs.mkdtempSync(path.join(os.tmpdir(), 'discshelf-music-'));
+  const data = fs.mkdtempSync(path.join(os.tmpdir(), 'dischawk-lib-'));
+  const music = fs.mkdtempSync(path.join(os.tmpdir(), 'dischawk-music-'));
   const fixtures = path.join(__dirname, 'fixtures');
   // Copy fixtures into an album folder plus a second folder that only has a cover.jpg for art.
   fs.mkdirSync(path.join(music, 'Album A'));

@@ -1,6 +1,6 @@
 'use strict';
 // Writing details + artwork into files, for every format. Each written file is checked three ways:
-//  1. Discshelf's own reader sees the new details and artwork;
+//  1. DiscHawk's own reader sees the new details and artwork;
 //  2. ffprobe (a completely separate tag reader) sees them too;
 //  3. the decoded audio is bit-for-bit what it was before, and decodes without errors.
 // ffmpeg checks are skipped when ffmpeg isn't installed. Run: node test/writer.test.js
@@ -38,7 +38,7 @@ const FIELDS = {
 };
 
 (async () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'discshelf-write-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dischawk-write-'));
   const coverJpg = fs.readFileSync(path.join(FIX, 'cover.jpg'));
   // A big cover (so it spans many Ogg pages and needs FLAC/MP4 to grow a lot).
   let bigArt = coverJpg;
@@ -107,7 +107,7 @@ const FIELDS = {
       assert.strictEqual(t3.rating, 2, 'rating changed');
       assert.strictEqual(t3.loved, false, 'loved cleared');
       assert.strictEqual(t3.trackNo, 7, 'track number still there');
-      assert.ok(!fs.readdirSync(dir).some((x) => x.endsWith('.discshelf-tmp')), 'no temp files left behind');
+      assert.ok(!fs.readdirSync(dir).some((x) => x.endsWith('.dischawk-tmp')), 'no temp files left behind');
       console.log(`ok   ${name}`);
     } catch (err) {
       failed++;
@@ -115,7 +115,7 @@ const FIELDS = {
     }
   }
 
-  // Files Discshelf can't write into are refused, and left untouched.
+  // Files DiscHawk can't write into are refused, and left untouched.
   const broken = path.join(dir, 'broken.mp3');
   fs.copyFileSync(path.join(FIX, 'broken.mp3'), broken);
   const orig = fs.readFileSync(broken);

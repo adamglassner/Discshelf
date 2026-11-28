@@ -67,7 +67,7 @@ class RadioBrowser {
 
   /**
    * Searches stations. q: {name, countryCode, tag, order: 'clickcount'|'votes'|'trend', limit, offset}.
-   * Only stations Discshelf can play are returned (no HLS; MP3/AAC/Ogg/Opus/FLAC).
+   * Only stations DiscHawk can play are returned (no HLS; MP3/AAC/Ogg/Opus/FLAC).
    */
   async search(q = {}) {
     const order = q.order === 'trend' ? 'clicktrend' : q.order === 'votes' ? 'votes' : 'clickcount';

@@ -16,7 +16,7 @@ window.DSModules.leveling = (ctx) => {
 
   /** Integrated loudness (LUFS) of one song, or null. */
   async function measure(t) {
-    const res = await fetch(`discshelf://media/${encodeURIComponent(t.id)}`);
+    const res = await fetch(`dischawk://media/${encodeURIComponent(t.id)}`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.arrayBuffer();
     // Decoding needs a context; the offline one resamples to RATE as it decodes.

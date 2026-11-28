@@ -103,8 +103,8 @@ window.DSModules.info = (ctx) => {
       </section>` : ''}
 
       <p class="gi-note">${state.settings.writeTags !== false
-    ? 'Changes are saved into the music files and your Discshelf library.'
-    : 'Changes are saved in your Discshelf library only (saving into the music files is turned off in Settings).'}</p>
+    ? 'Changes are saved into the music files and your DiscHawk library.'
+    : 'Changes are saved in your DiscHawk library only (saving into the music files is turned off in Settings).'}</p>
       <div class="actions"><button type="button" class="btn" data-result="cancel">Cancel</button><button type="button" class="btn primary" id="gi-save">Save</button></div>`;
 
     await ctx.modal(html, {

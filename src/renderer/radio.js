@@ -172,7 +172,7 @@ window.DSModules.radio = (ctx) => {
   async function editStation(station = null) {
     let found = station ? { url: station.url, name: station.name, favicon: station.favicon, homepage: station.homepage, codec: station.codec, bitrate: station.bitrate, genre: (station.tags || [])[0] || '' } : null;
     const r = await ctx.modal(`<h2>${station ? 'Edit station' : 'Add a radio station'}</h2>
-      <p class="set-hint">Paste the station’s web page (like <b>i1430.com</b>) or its stream address. Discshelf finds the stream for you.</p>
+      <p class="set-hint">Paste the station’s web page (like <b>i1430.com</b>) or its stream address. DiscHawk finds the stream for you.</p>
       <form id="as-find" class="as-find">
         <input type="text" id="as-addr" placeholder="Web page or stream address" spellcheck="false" value="${esc(station ? (station.homepage || station.url) : '')}" data-autofocus>
         <button type="submit" class="btn" id="as-go">Find stream</button>

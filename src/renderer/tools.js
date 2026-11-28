@@ -83,13 +83,13 @@ window.DSModules.tools = (ctx) => {
           <div class="st-card"><span class="st-big">${n(albums.length)}</span><span>albums</span></div>
           <div class="st-card"><span class="st-big">${n(artistsN)}</span><span>artists</span></div>
           <div class="st-card"><span class="st-big">${esc(fmtTotal(totalDur))}</span><span>of music · ${esc(fmtSize(totalSize))}</span></div>
-          <div class="st-card"><span class="st-big">${esc(hours(listened))}</span><span>listened in Discshelf</span></div>
+          <div class="st-card"><span class="st-big">${esc(hours(listened))}</span><span>listened in DiscHawk</span></div>
         </div>
 
         <section class="st-section">
           <h2>Year in review</h2>
           ${years.length ? `<div class="seg st-years" role="radiogroup">${years.map((y) => `<button type="button" role="radio" data-year="${y}" aria-checked="${y === statsYear}">${y}</button>`).join('')}</div>
-          ${yearInReview(statsYear)}` : '<p class="set-hint">Your year in review fills in as you listen. Discshelf keeps a listening history from version 0.5 on.</p>'}
+          ${yearInReview(statsYear)}` : '<p class="set-hint">Your year in review fills in as you listen. DiscHawk keeps a listening history from version 0.5 on.</p>'}
         </section>
 
         <section class="st-section">
@@ -215,7 +215,7 @@ window.DSModules.tools = (ctx) => {
       <div class="tl-page">
         <h1>Duplicates</h1>
         ${dupes.length ? `
-        <p class="set-hint">${plural(dupes.length, 'song is', 'songs are')} in your library more than once: ${plural(extra, 'extra copy', 'extra copies')}, ${esc(fmtSize(extraSize))}. For each song, Discshelf picks the best copy (lossless first, then the highest bitrate). Keeping one copy moves its plays, rating and playlists over to it.</p>
+        <p class="set-hint">${plural(dupes.length, 'song is', 'songs are')} in your library more than once: ${plural(extra, 'extra copy', 'extra copies')}, ${esc(fmtSize(extraSize))}. For each song, DiscHawk picks the best copy (lossless first, then the highest bitrate). Keeping one copy moves its plays, rating and playlists over to it.</p>
         <div class="dp-all">
           <label class="check"><input type="checkbox" id="dp-trash"> Also move the extra files to the Recycle Bin</label>
           <button type="button" class="btn primary" id="dp-fixall">Keep the best copy of every song</button>

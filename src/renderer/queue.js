@@ -126,11 +126,11 @@ window.DSModules.queue = (ctx) => {
       if (!r) return;
       dragFrom = parseInt(r.dataset.i, 10);
       e.dataTransfer.effectAllowed = 'move';
-      e.dataTransfer.setData('application/x-discshelf-queue', String(dragFrom));
+      e.dataTransfer.setData('application/x-dischawk-queue', String(dragFrom));
     });
     panel.addEventListener('dragover', (e) => {
       const types = [...e.dataTransfer.types];
-      if (!types.includes('application/x-discshelf-queue') && !types.includes('application/x-discshelf-ids')) return;
+      if (!types.includes('application/x-dischawk-queue') && !types.includes('application/x-dischawk-ids')) return;
       e.preventDefault();
       panel.querySelectorAll('.q-row.drop-before').forEach((x) => x.classList.remove('drop-before'));
       const r = e.target.closest('.q-row[data-kind="next"]');
@@ -140,7 +140,7 @@ window.DSModules.queue = (ctx) => {
       e.preventDefault();
       const r = e.target.closest('.q-row[data-kind="next"]');
       const to = r ? parseInt(r.dataset.i, 10) : state.upNext.length;
-      const ids = e.dataTransfer.getData('application/x-discshelf-ids');
+      const ids = e.dataTransfer.getData('application/x-dischawk-ids');
       if (ids) {
         const add = JSON.parse(ids).filter((id) => state.byId.has(id));
         state.upNext.splice(to, 0, ...add);

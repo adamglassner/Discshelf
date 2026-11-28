@@ -1,14 +1,14 @@
 'use strict';
-/* Discshelf renderer: library views, Genre/Artist/Album filter panes, virtual track list, player. */
+/* DiscHawk renderer: library views, Genre/Artist/Album filter panes, virtual track list, player. */
 (() => {
-  const api = window.discshelf;
+  const api = window.dischawk;
   const I = window.ICONS;
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const collator = new Intl.Collator(undefined, { sensitivity: 'base', numeric: true });
   const ROW_H = 28;
   const RECENT_DAYS = 30;
-  const DRAG_IDS = 'application/x-discshelf-ids'; // songs being dragged (to playlists, Up Next)
+  const DRAG_IDS = 'application/x-dischawk-ids'; // songs being dragged (to playlists, Up Next)
 
   // ---------------------------------------------------------------- state
 
@@ -98,7 +98,7 @@
   }
 
   function artUrl(t) {
-    return t && t.art ? `discshelf://art/${encodeURIComponent(t.art)}` : null;
+    return t && t.art ? `dischawk://art/${encodeURIComponent(t.art)}` : null;
   }
 
   function formatLine(t) {
@@ -929,7 +929,7 @@
     state.current = null;
     state.play = null;
     state.queue = [];
-    audio.src = `discshelf://radio/stream?u=${encodeURIComponent(station.url)}&s=${encodeURIComponent(station.id)}&t=${Date.now()}`;
+    audio.src = `dischawk://radio/stream?u=${encodeURIComponent(station.url)}&s=${encodeURIComponent(station.id)}&t=${Date.now()}`;
     audio.play().catch(() => { /* handled by the error event */ });
     api.radioClick(station.id);
     updateNowPlaying();
@@ -946,7 +946,7 @@
     mods.radio.refreshPlaying();
   }
 
-  const mediaUrl = (t) => `discshelf://media/${encodeURIComponent(t.id)}`;
+  const mediaUrl = (t) => `dischawk://media/${encodeURIComponent(t.id)}`;
 
   /** Empties the standby deck (cancels a prepared song or a fade-out still running). */
   function stopStandby() {
@@ -1001,7 +1001,7 @@
     engine.fade = -1;
   }
 
-  /** Volume leveling: the gain for a song (ReplayGain tags, or loudness measured by Discshelf). */
+  /** Volume leveling: the gain for a song (ReplayGain tags, or loudness measured by DiscHawk). */
   function levelGain(t) {
     const mode = state.settings.leveling || 'off';
     if (mode === 'off' || !t) return 1;
@@ -1166,7 +1166,7 @@
       $('#seek').disabled = true;
       $('#btn-love').hidden = true;
       mods.colors.update();
-      document.title = `${r.title || st.name} · Discshelf`;
+      document.title = `${r.title || st.name} · DiscHawk`;
       updatePlayButton();
       updateTime();
       if (state.artMode !== 'selected') renderArtPane();
@@ -1177,13 +1177,13 @@
     }
     delete art.dataset.src;
     if (!t) {
-      $('#fp-title').textContent = 'Discshelf';
+      $('#fp-title').textContent = 'DiscHawk';
       $('#fp-sub').textContent = state.tracks.length ? 'Double-click a song to play it' : 'Add music to get started';
       art.innerHTML = I.disc;
       $('#seek').disabled = true;
       $('#btn-love').hidden = true;
       mods.colors.update();
-      document.title = 'Discshelf';
+      document.title = 'DiscHawk';
       return;
     }
     $('#fp-title').textContent = t.title;
@@ -1193,7 +1193,7 @@
     const img = art.querySelector('img');
     if (img) img.onerror = () => { art.innerHTML = I.disc; };
     $('#seek').disabled = false;
-    document.title = `${t.title} — ${t.artist || 'Unknown Artist'} · Discshelf`;
+    document.title = `${t.title} — ${t.artist || 'Unknown Artist'} · DiscHawk`;
     updatePlayButton();
     updateTime();
     updateRowStates();
@@ -1387,7 +1387,7 @@
       }
       if (!state.current || !audio.getAttribute('src')) return;
       const t = state.current;
-      const why = t.codec === 'ALAC' ? 'Apple Lossless (ALAC) files can’t be played yet' : 'the file is missing or in a format Discshelf can’t play';
+      const why = t.codec === 'ALAC' ? 'Apple Lossless (ALAC) files can’t be played yet' : 'the file is missing or in a format DiscHawk can’t play';
       toast(`Couldn’t play “${t.title}”: ${why}.`, 'error');
       state.errorsInARow++;
       if (state.errorsInARow < 5 && state.queue.length > 1) setTimeout(() => advance(1, { fromEnded: true }), 700);
@@ -1505,7 +1505,7 @@
     const one = ids.length === 1 ? state.byId.get(ids[0]) : null;
     const what = one ? `“${esc(one.title)}”` : `${n(ids.length)} songs`;
     const r = await modal(`<h2>Remove from library?</h2>
-      <p>${what} will be removed from your Discshelf library. The files stay on your computer.</p>
+      <p>${what} will be removed from your DiscHawk library. The files stay on your computer.</p>
       <p>Songs in a music folder come back the next time you rescan the library. To stop that, remove the folder in Manage Music Folders.</p>
       <div class="actions"><button type="button" class="btn" data-result="cancel">Cancel</button><button type="button" class="btn danger" data-result="ok" data-autofocus>Remove</button></div>`);
     if (r !== 'ok') return;
@@ -1522,7 +1522,7 @@
       }).join('')
       : '<p>No music folders yet.</p>');
     await modal(`<h2>Music folders</h2>
-      <p>Discshelf looks for music in these folders. Removing a folder takes its songs out of the library but doesn't delete any files.</p>
+      <p>DiscHawk looks for music in these folders. Removing a folder takes its songs out of the library but doesn't delete any files.</p>
       <div id="folder-rows">${render()}</div>
       <div class="actions"><button type="button" class="btn" id="mf-add">${I.plus} Add folder…</button><button type="button" class="btn" id="mf-rescan">Rescan</button><button type="button" class="btn primary" data-result="done" data-autofocus>Done</button></div>`, {
       onMount(el, close) {
@@ -1543,7 +1543,7 @@
   function about() {
     const v = state.info.version || '';
     modal(`<svg class="about-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="14" r="9.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="13" cy="14" r="2.6" fill="var(--accent)"/><path d="M2.5 27.5h27M26 5v22.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-      <h2>Discshelf</h2>
+      <h2>DiscHawk</h2>
       <p>Version ${esc(v)}<br>A music player for the music on your computer.</p>
       <p>© ${new Date().getFullYear()} Bytehawk Studio</p>
       <div class="actions"><button type="button" class="btn" data-result="new">What’s new</button><button type="button" class="btn primary" data-result="ok">Close</button></div>`).then((r) => { if (r === 'new') setView('version'); });
@@ -1869,7 +1869,7 @@
     const missing = mods.albums.all().filter((a) => !a.artTrack && a.title).length;
     if (!missing) { toast('Every album already has artwork.'); return; }
     const r = await modal(`<h2>Find missing album artwork?</h2>
-      <p>Discshelf will search iTunes and Deezer for ${plural(missing, 'album', 'albums')} without artwork and add any covers it finds. This takes about ${Math.max(1, Math.round((missing * 3.5) / 60))} min; you can keep listening meanwhile.</p>
+      <p>DiscHawk will search iTunes and Deezer for ${plural(missing, 'album', 'albums')} without artwork and add any covers it finds. This takes about ${Math.max(1, Math.round((missing * 3.5) / 60))} min; you can keep listening meanwhile.</p>
       <div class="actions"><button type="button" class="btn" data-result="cancel">Cancel</button><button type="button" class="btn primary" data-result="ok" data-autofocus>Find artwork</button></div>`);
     if (r !== 'ok') return;
     api.findMissingArt().catch((err) => toast(String(err.message || err).replace(/^Error invoking remote method '[^']+': (Error: )?/, ''), 'error'));
@@ -1965,12 +1965,12 @@
     updateMode();
     if (mods.version.onStart()) setView('version');
     setTimeout(() => mods.leveling.run(), 4000);
-    window.__discshelfReady = true;
-    window.__discshelfTest = { level: () => mods.eq.level(), state, mods, runCommand, get audio() { return audio; }, decks };
+    window.__dischawkReady = true;
+    window.__dischawkTest = { level: () => mods.eq.level(), state, mods, runCommand, get audio() { return audio; }, decks };
   }
 
   start().catch((err) => {
     console.error(err);
-    document.body.insertAdjacentHTML('beforeend', `<div class="toast error" style="position:fixed;left:16px;bottom:40px">Discshelf couldn’t start: ${esc(err.message)}</div>`);
+    document.body.insertAdjacentHTML('beforeend', `<div class="toast error" style="position:fixed;left:16px;bottom:40px">DiscHawk couldn’t start: ${esc(err.message)}</div>`);
   });
 })();

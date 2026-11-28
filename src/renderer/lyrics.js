@@ -44,7 +44,7 @@ window.DSModules.lyrics = (ctx) => {
     if (!r.source) {
       const online = state.settings.lyricsOnline !== false && state.settings.onlineLookup !== false;
       box.innerHTML = `${head}<div class="ly-empty">${r.instrumental ? 'This song is an instrumental.' : r.error ? `Couldn’t look up lyrics (${esc(r.error)}).` : 'No lyrics found for this song.'}
-        ${online ? '' : '<br><br>Online lyrics are turned off in Settings.'}<br><br><span class="set-hint">Discshelf reads lyrics saved in the music file or in a .lrc file with the same name next to it${online ? ', and looks them up on LRCLIB' : ''}.</span></div>`;
+        ${online ? '' : '<br><br>Online lyrics are turned off in Settings.'}<br><br><span class="set-hint">DiscHawk reads lyrics saved in the music file or in a .lrc file with the same name next to it${online ? ', and looks them up on LRCLIB' : ''}.</span></div>`;
       return;
     }
     if (r.synced) {

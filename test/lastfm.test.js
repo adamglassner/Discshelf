@@ -39,7 +39,7 @@ function fakeServer() {
 }
 
 (async () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'discshelf-lf-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dischawk-lf-'));
   try {
     assert.strictEqual(scrobbleThreshold(20), null, 'short songs never scrobble');
     assert.strictEqual(scrobbleThreshold(200), 100, 'half the song');

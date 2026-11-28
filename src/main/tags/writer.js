@@ -259,7 +259,7 @@ function buildVorbisComment(existing, v, fields, art, keepPictures) {
   const drop = new Set();
   for (const g of groups) for (const k of VORBIS_KEYS[g] || []) drop.add(k);
   if (art !== undefined && !keepPictures) drop.add('METADATA_BLOCK_PICTURE');
-  const vendor = existing ? existing.vendor : Buffer.from('Discshelf', 'utf8');
+  const vendor = existing ? existing.vendor : Buffer.from('DiscHawk', 'utf8');
   const entries = (existing ? existing.entries : []).filter((e) => {
     const eq = e.indexOf(0x3D);
     return eq <= 0 || !drop.has(e.toString('utf8', 0, eq).toUpperCase());
@@ -713,7 +713,7 @@ async function writeTags(filePath, fields = {}, art) {
   if (art && (!art.data || art.data.length > MAX_PICTURE)) throw new TagWriteError('That artwork is too large to save into the file');
 
   const before = await readTags(filePath).catch(() => null);
-  if (!before) throw new TagWriteError('Discshelf couldn’t read this file');
+  if (!before) throw new TagWriteError('DiscHawk couldn’t read this file');
   const v = {};
   for (const k of FIELD_KEYS) v[k] = k in fields ? fields[k] : before[k];
   for (const k of ['year', 'trackNo', 'trackOf', 'discNo', 'discOf', 'rating']) v[k] = parseInt(v[k], 10) || 0;
@@ -724,7 +724,7 @@ async function writeTags(filePath, fields = {}, art) {
   let st;
   try { st = await fs.promises.stat(filePath); } catch { throw new TagWriteError('The file is missing'); }
   const dir = path.dirname(filePath);
-  const tmp = path.join(dir, `.${path.basename(filePath)}.discshelf-tmp`);
+  const tmp = path.join(dir, `.${path.basename(filePath)}.dischawk-tmp`);
   const src = await FileSource.open(filePath);
   try {
     const kind = await sniffKind(src, path.extname(filePath).toLowerCase());
@@ -733,11 +733,11 @@ async function writeTags(filePath, fields = {}, art) {
     else if (kind === 'mp4') await writeMp4(src, tmp, v, fields, art);
     else if (kind === 'ogg') await writeOgg(src, tmp, v, fields, art);
     else if (kind === 'wav') await writeWav(src, tmp, v, fields, art);
-    else throw new TagWriteError('Discshelf can’t save details into this type of file');
+    else throw new TagWriteError('DiscHawk can’t save details into this type of file');
   } catch (err) {
     await src.close();
     await fs.promises.rm(tmp, { force: true });
-    if (err.code === 'EACCES' || err.code === 'EPERM') throw new TagWriteError('Discshelf isn’t allowed to change files in this folder');
+    if (err.code === 'EACCES' || err.code === 'EPERM') throw new TagWriteError('DiscHawk isn’t allowed to change files in this folder');
     if (err.code === 'ENOSPC') throw new TagWriteError('The disk is full');
     throw err instanceof TagWriteError ? err : new TagWriteError(`Couldn’t save into the file (${err.message})`);
   }

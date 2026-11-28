@@ -50,7 +50,7 @@ window.DSModules.version = (ctx) => {
     if (update.status === 'checking') return '<span class="set-hint"><span class="spinner"></span> Checking for updates…</span>';
     if (update.status === 'error') return `<span class="set-hint">Couldn’t check for updates (${esc(update.message)}).</span> <button type="button" class="btn" id="vp-check">Try again</button>`;
     if (update.status === 'current') return `<span class="vp-ok">You have the latest version.</span> <button type="button" class="linkbtn" id="vp-check">Check again</button>`;
-    return `<div class="vp-update"><b>Discshelf ${esc(update.version)} is available</b> (you have ${esc(v)}).
+    return `<div class="vp-update"><b>DiscHawk ${esc(update.version)} is available</b> (you have ${esc(v)}).
       <span class="set-hint">Update it from the Bytehawk Studio Launcher, or download the installer.</span>
       <span class="vp-buttons">${update.download ? '<button type="button" class="btn primary" id="vp-download">Download installer</button>' : ''}
       <button type="button" class="btn" id="vp-notes">Release page</button></span></div>`;
@@ -67,7 +67,7 @@ window.DSModules.version = (ctx) => {
       <div class="tl-page vp-page">
         <div class="vp-hero">
           <svg class="vp-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="14" r="9.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="13" cy="14" r="2.6" fill="var(--accent)"/><path d="M2.5 27.5h27M26 5v22.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-          <div><h1>Discshelf ${esc(v)}</h1>
+          <div><h1>DiscHawk ${esc(v)}</h1>
           <div class="set-hint">© ${new Date().getFullYear()} Bytehawk Studio · Electron ${esc(state.info.electron || '')}</div>
           <div class="vp-check" id="vp-update">${updateHtml()}</div></div>
         </div>
@@ -88,7 +88,7 @@ window.DSModules.version = (ctx) => {
       const r = await api.checkUpdate();
       const newer = r.version && cmp(r.version, state.info.version) > 0;
       update = { status: newer ? 'available' : 'current', ...r };
-      if (newer && quiet) toast(`Discshelf ${r.version} is available. Update it from the Bytehawk Studio Launcher (Help → What’s New has the details).`);
+      if (newer && quiet) toast(`DiscHawk ${r.version} is available. Update it from the Bytehawk Studio Launcher (Help → What’s New has the details).`);
     } catch (err) {
       update = { status: 'error', message: String(err.message || err).replace(/^Error invoking remote method '[^']+': (Error: )?/, '') };
       if (quiet) update = null;
@@ -118,5 +118,5 @@ window.DSModules.version = (ctx) => {
     return updated;
   }
 
-  return { setup, render, check, onStart, status: () => `Discshelf ${state.info.version}` };
+  return { setup, render, check, onStart, status: () => `DiscHawk ${state.info.version}` };
 };

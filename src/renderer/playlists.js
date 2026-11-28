@@ -3,7 +3,7 @@
 window.DSModules = window.DSModules || {};
 window.DSModules.playlists = (ctx) => {
   const { $, esc, I, n, plural, state, api, toast } = ctx;
-  const DRAG = 'application/x-discshelf-ids';
+  const DRAG = 'application/x-dischawk-ids';
 
   const get = (id) => state.playlists.find((p) => p.id === id) || null;
   const viewId = (id) => `pl:${id}`;

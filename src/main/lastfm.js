@@ -67,7 +67,7 @@ class Lastfm extends EventEmitter {
 
   async call(method, params = {}, { post = false, session = false } = {}) {
     const keys = this.getKeys();
-    if (!keys || !keys.apiKey || !keys.secret) throw new LastfmError(-1, 'Last.fm isn’t set up in this copy of Discshelf (no API key).');
+    if (!keys || !keys.apiKey || !keys.secret) throw new LastfmError(-1, 'Last.fm isn’t set up in this copy of DiscHawk (no API key).');
     const p = { ...params, method, api_key: keys.apiKey };
     if (session) {
       const s = this.getSession();
@@ -272,7 +272,7 @@ class Lastfm extends EventEmitter {
   _handleSessionError(err) {
     if (err && err.code === 9) { // invalid session key: the person revoked access on last.fm
       this.setSession(null);
-      this.emit('authError', 'Discshelf was disconnected from Last.fm. Connect again in Settings to keep scrobbling.');
+      this.emit('authError', 'DiscHawk was disconnected from Last.fm. Connect again in Settings to keep scrobbling.');
       this.emit('status', this.status());
       return true;
     }
