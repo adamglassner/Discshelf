@@ -1,24 +1,29 @@
 # DiscHawk
 
-A music player for the music on your computer, from Bytehawk Studio. It takes its layout from the classic Songbird media player: player controls and a "now playing" display across the top, your library on the left, Genre / Artist / Album filter panes above the song list, and album art on the right. DiscHawk comes in **Modern**, **Classic** (Songbird colors) and **iTunes** styles, each in light and dark.
+A music player for the music on your computer, from Bytehawk Studio. Pick the **interface** you like in Settings: each one changes the whole layout, the controls and the menus, not just the colors.
 
-![DiscHawk's Albums view](docs/screenshots/albums.png)
-
-| Artists | Radio |
+| ByteHawk Default (HawkLine), light | ByteHawk Default, dark |
 |---|---|
-| ![Artists view](docs/screenshots/artists.png) | ![Radio](docs/screenshots/radio.png) |
-| **Up Next** | **Statistics** |
-| ![Up Next](docs/screenshots/up-next.png) | ![Statistics](docs/screenshots/statistics.png) |
-| **Lyrics** | **Visualizer** |
-| ![Lyrics](docs/screenshots/lyrics.png) | ![Visualizer](docs/screenshots/visualizer.png) |
-| **iTunes style** | **Album colors (dark)** |
-| ![iTunes style](docs/screenshots/itunes-light.png) | ![Album colors](docs/screenshots/album-colors.png) |
+| ![ByteHawk Default](docs/screenshots/interface-bytehawk-light.png) | ![ByteHawk Default, dark](docs/screenshots/interface-bytehawk-dark.png) |
+| **Songbird** | **iTunes Modern** |
+| ![Songbird](docs/screenshots/interface-songbird.png) | ![iTunes Modern](docs/screenshots/interface-itunes-modern.png) |
+| **iTunes Classic** | **Windows Media Player Modern** |
+| ![iTunes Classic](docs/screenshots/interface-itunes-classic.png) | ![Windows Media Player Modern](docs/screenshots/interface-wmp-modern.png) |
+| **Windows Media Player Classic** | **Choosing an interface** |
+| ![Windows Media Player Classic](docs/screenshots/interface-wmp-classic.png) | ![Settings](docs/screenshots/settings-interfaces.png) |
 
-| Classic light | Classic dark |
-|---|---|
-| ![Classic light](docs/screenshots/classic-light.png) | ![Classic dark](docs/screenshots/classic-dark.png) |
-| **Modern light** | **Modern dark** |
-| ![Modern light](docs/screenshots/light.png) | ![Modern dark](docs/screenshots/dark.png) |
+- **ByteHawk Default** uses HawkLine, the Bytehawk Studio layout: a dark sidebar with the logo, search and menu on the left, the page title on top and the player along the bottom. Light or dark, with a choice of accent colors or **Album colors**.
+- **Songbird**: Mozilla Songbird's layout, with glossy controls, the service pane and filter panes, in its charcoal or silver skin.
+- **iTunes Modern**: iTunes 12, with the LCD up top, the Library / For You / Browse / Radio tabs, back and forward arrows, and a clean sidebar. Light or dark.
+- **iTunes Classic**: iTunes 7 to 10, with brushed metal, round buttons, the source list with the artwork under it, and the + / shuffle / repeat bar along the bottom.
+- **Windows Media Player Modern**: WMP 12 from Windows 7, with the breadcrumb bar, the Play / Lyrics / Now Playing tabs, the command bar and the glass controls along the bottom (Stop included).
+- **Windows Media Player Classic**: WMP 9 from Windows XP, with the blue feature taskbar (Now Playing, Media Library, Radio Tuner, Skin Chooser…) and the round controls along the bottom.
+
+| Albums | Artists | Radio |
+|---|---|---|
+| ![Albums view](docs/screenshots/albums.png) | ![Artists view](docs/screenshots/artists.png) | ![Radio](docs/screenshots/radio.png) |
+| **Up Next** | **Lyrics** | **Visualizer** |
+| ![Up Next](docs/screenshots/up-next.png) | ![Lyrics](docs/screenshots/lyrics.png) | ![Visualizer](docs/screenshots/visualizer.png) |
 
 ## Download
 
@@ -53,7 +58,7 @@ The builds aren't code-signed yet, so Windows SmartScreen may say it "protected 
 - **Radio:** live stations from around the world (Radio Browser directory): top stations by country, genres, search, and favorites. Shows the song the station is playing.
 - **Get Info** (Ctrl+I, or right-click a song or album): edit song details and artwork yourself, or look them up on iTunes and Deezer. Using an album result also gives each song its title and track number from the album's track list. **File → Find Missing Album Artwork** fills in covers for your whole library. Changes are saved into the music files (MP3, FLAC, M4A, Ogg, Opus, WAV); each file is checked after writing before it replaces the original. You can turn this off in Settings.
 - **Last.fm:** connect your account in **Settings** to scrobble what you play, including songs on the radio when the station says what's playing.
-- **Themes:** **Modern**, **Classic** (Songbird's look) or **iTunes** (white, like iTunes 12), each in light or dark or following Windows, with a choice of accent colors, or **Album colors** to tint DiscHawk with the album that's playing (**Settings → Appearance**).
+- **Interfaces:** ByteHawk Default, Songbird, iTunes Modern, iTunes Classic, Windows Media Player Modern and Windows Media Player Classic (**Settings → Interface**, or **View → Interface**).
 - **What's new:** **Help → What's New** shows your version, the changes in every release, and checks for updates.
 
 Apple Lossless (ALAC) files are added to the library, but they can't be played yet.

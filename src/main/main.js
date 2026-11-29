@@ -131,7 +131,7 @@ function setLastfmSession(session) {
 
 const EQ_BANDS = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
 const DEFAULT_SETTINGS = {
-  style: 'modern', // modern | classic (Songbird)
+  style: 'bytehawk', // interface: bytehawk | songbird | itunes-modern | itunes-classic | wmp-modern | wmp-classic
   theme: 'system', // system | light | dark  (light/dark mode)
   eq: { enabled: false, preset: 'Flat', preamp: 0, bands: EQ_BANDS.map(() => 0) },
   rescanOnStart: true,
@@ -181,8 +181,10 @@ function loadSettings() {
     settings = { ...DEFAULT_SETTINGS };
   }
   // 0.1.0 had a single "classic" theme (dark): it's now the Classic style in dark mode.
-  if (settings.theme === 'classic') { settings.style = 'classic'; settings.theme = 'dark'; }
-  if (!['modern', 'classic', 'itunes'].includes(settings.style)) settings.style = 'modern';
+  if (settings.theme === 'classic') { settings.style = 'songbird'; settings.theme = 'dark'; }
+  // 0.8.0: the Modern / Classic / iTunes styles became interfaces.
+  settings.style = { modern: 'bytehawk', classic: 'songbird', itunes: 'itunes-modern' }[settings.style] || settings.style;
+  if (!INTERFACES.some(([id]) => id === settings.style)) settings.style = 'bytehawk';
   if (!['system', 'light', 'dark'].includes(settings.theme)) settings.theme = 'system';
   const eq = settings.eq || {};
   settings.eq = {
@@ -362,12 +364,17 @@ function command(name, arg) {
   send('command', { name, arg });
 }
 
+const INTERFACES = [
+  ['bytehawk', 'ByteHawk Default'], ['songbird', 'Songbird'], ['itunes-modern', 'iTunes Modern'], ['itunes-classic', 'iTunes Classic'],
+  ['wmp-modern', 'Windows Media Player Modern'], ['wmp-classic', 'Windows Media Player Classic'],
+];
+
 function buildMenu(name) {
   const radio = (key, id, label) => ({
     label, type: 'radio', checked: settings[key] === id,
     click: () => { settings[key] = id; saveSettings(); command('appearance', { style: settings.style, theme: settings.theme }); },
   });
-  const styles = [radio('style', 'modern', 'Modern'), radio('style', 'classic', 'Classic (Songbird)'), radio('style', 'itunes', 'iTunes')];
+  const styles = INTERFACES.map(([id, label]) => radio('style', id, label));
   const modes = [radio('theme', 'system', 'Follow Windows'), radio('theme', 'light', 'Light'), radio('theme', 'dark', 'Dark')];
   const menus = {
     appearance: [...styles, { type: 'separator' }, ...modes],
@@ -393,7 +400,7 @@ function buildMenu(name) {
       { label: 'Missing Info', click: () => command('view', 'missing') },
       { label: 'Radio', click: () => command('view', 'radio') },
       { type: 'separator' },
-      { label: 'Style', submenu: styles },
+      { label: 'Interface', submenu: styles },
       { label: 'Light / Dark', submenu: modes },
       { type: 'separator' },
       { label: 'Filter Panes (Genre, Artist, Album)', type: 'checkbox', checked: settings.showFilters, click: (i) => command('showFilters', i.checked) },
@@ -430,6 +437,18 @@ function buildMenu(name) {
       { label: 'Equalizer…', click: () => command('equalizer') },
       { label: 'Crossfade & Volume Leveling…', click: () => command('settings', 'playback') },
     ],
+    tools: [
+      { label: 'Equalizer…', click: () => command('equalizer') },
+      { label: 'Visualizer', click: () => command('visualizer') },
+      { type: 'separator' },
+      { label: 'Statistics', click: () => command('view', 'stats') },
+      { label: 'Duplicates', click: () => command('view', 'dupes') },
+      { label: 'Missing Info', click: () => command('view', 'missing') },
+      { label: 'Find Missing Album Artwork…', click: () => command('findMissingArt') },
+      { type: 'separator' },
+      { label: 'Interface', submenu: styles },
+      { label: 'Settings…', accelerator: 'CmdOrCtrl+,', click: () => command('settings') },
+    ],
     help: [
       { label: 'What’s New in DiscHawk', click: () => command('whatsNew') },
       { label: 'Check for Updates…', click: () => command('checkUpdates') },
@@ -440,6 +459,11 @@ function buildMenu(name) {
       { label: 'About DiscHawk', click: () => command('about') },
     ],
   };
+  // HawkLine has no menu bar: one Menu button holds them all.
+  if (name === 'main') {
+    return Menu.buildFromTemplate([['File', 'file'], ['View', 'view'], ['Playback', 'playback'], ['Tools', 'tools'], ['Help', 'help']]
+      .map(([label, key]) => ({ label, submenu: menus[key] })));
+  }
   return Menu.buildFromTemplate(menus[name] || []);
 }
 

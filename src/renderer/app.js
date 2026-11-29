@@ -129,9 +129,8 @@
   function applyTheme() {
     const s = state.settings;
     const dark = s.theme === 'dark' || (s.theme !== 'light' && state.systemDark);
-    const style = ['classic', 'itunes'].includes(s.style) ? s.style : 'modern';
-    document.documentElement.dataset.style = style;
-    document.documentElement.dataset.theme = style === 'modern' ? (dark ? 'dark' : 'light') : `${style}-${dark ? 'dark' : 'light'}`;
+    if (!mods.interfaces) { mods.interfaces = window.DSModules.interfaces(ctx); mods.interfaces.build(); }
+    mods.interfaces.apply(dark);
     if (mods.colors) mods.colors.update();
     const cs = getComputedStyle(document.documentElement);
     api.setTitleBar({ color: cs.getPropertyValue('--titlebar-bg').trim(), symbolColor: cs.getPropertyValue('--titlebar-fg').trim() });
@@ -245,10 +244,35 @@
     $('#btn-settings').classList.toggle('active', state.view === 'settings' || state.view === 'version');
   }
 
+  // Back / forward through the views you've visited (the arrows in the iTunes interfaces).
+  const history = { list: ['music'], pos: 0, moving: false };
+  function historyStep(step) {
+    const p = history.pos + step;
+    if (p < 0 || p >= history.list.length) return;
+    history.pos = p;
+    history.moving = true;
+    setView(history.list[p]);
+    history.moving = false;
+  }
+
+  /** The name of a page, for page titles and breadcrumbs. */
+  function pageTitle(v = state.view) {
+    if (v.startsWith('pl:')) return mods.playlists.get(v.slice(3))?.name || 'Playlist';
+    if (v.startsWith('folder:')) return folderName(v.slice(7));
+    const named = { settings: 'Settings', version: 'What’s New', albums: 'Albums', artists: 'Artists', radio: 'Radio' };
+    return named[v] || (VIEWS.find((x) => x.id === v) || TOOLS.find((x) => x.id === v) || { label: 'Songs' }).label;
+  }
+
   function setView(view) {
     if (state.view === view) {
       if (view === 'albums' && mods.albums.isDetailOpen()) mods.albums.back();
       return;
+    }
+    if (!history.moving) {
+      history.list = history.list.slice(0, history.pos + 1);
+      history.list.push(view);
+      if (history.list.length > 50) history.list.shift();
+      history.pos = history.list.length - 1;
     }
     const wasSongs = isSongView(state.view);
     state.view = view;
@@ -261,6 +285,7 @@
     renderSidebar();
     recompute();
     $('#tl-scroll').scrollTop = 0;
+    mods.interfaces.onView();
   }
 
   const PAGE_VIEWS = ['albums', 'artists', 'radio', 'settings', 'version', 'stats', 'dupes', 'missing'];
@@ -426,15 +451,15 @@
 
   const COLUMNS = [
     { key: 'ind', label: '', width: '30px', sort: null },
-    { key: 'trackNo', label: '#', width: '44px', right: true },
-    { key: 'title', label: 'Title', width: 'minmax(150px, 2.4fr)' },
+    { key: 'trackNo', label: '#', width: '38px', right: true },
+    { key: 'title', label: 'Title', width: 'minmax(120px, 2.4fr)' },
     { key: 'loved', label: '', width: '28px' },
-    { key: 'duration', label: 'Time', width: '62px', right: true },
-    { key: 'artist', label: 'Artist', width: 'minmax(110px, 1.5fr)' },
-    { key: 'album', label: 'Album', width: 'minmax(110px, 1.5fr)' },
-    { key: 'genre', label: 'Genre', width: 'minmax(70px, 0.8fr)' },
+    { key: 'duration', label: 'Time', width: '54px', right: true },
+    { key: 'artist', label: 'Artist', width: 'minmax(90px, 1.5fr)' },
+    { key: 'album', label: 'Album', width: 'minmax(90px, 1.5fr)' },
+    { key: 'genre', label: 'Genre', width: 'minmax(60px, 0.8fr)' },
     { key: 'year', label: 'Year', width: '54px', right: true },
-    { key: 'rating', label: 'Rating', width: '84px' },
+    { key: 'rating', label: 'Rating', width: '78px' },
     { key: 'playCount', label: 'Plays', width: '54px', right: true },
     { key: 'codec', label: 'Format', width: '72px' },
   ];
@@ -1667,6 +1692,7 @@
       case 'focusSearch': $('#search').focus(); $('#search').select(); break;
       case 'revealPlaying': revealPlaying(); break;
       case 'playPause': playPause(); break;
+      case 'stop': stop(); break;
       case 'next': next(); break;
       case 'prev': prev(); break;
       case 'toggleShuffle': toggleShuffle(); break;
@@ -1757,14 +1783,15 @@
     $('#btn-manage-folders').innerHTML = I.gear;
     $('#btn-add-music').innerHTML = `${I.plus}<span>Add music</span>`;
 
-    for (const b of $$('.menubar [data-menu]')) {
-      b.addEventListener('click', async () => {
-        const r = b.getBoundingClientRect();
-        b.classList.add('open');
-        await api.popupMenu(b.dataset.menu, r.left, r.bottom + 2);
-        b.classList.remove('open');
-      });
-    }
+    // The menu names change with the interface, so listen on the bar itself.
+    $('.menubar').addEventListener('click', async (e) => {
+      const b = e.target.closest('[data-menu]');
+      if (!b) return;
+      const r = b.getBoundingClientRect();
+      b.classList.add('open');
+      await api.popupMenu(b.dataset.menu, r.left, r.bottom + 2);
+      b.classList.remove('open');
+    });
 
     $('#views').addEventListener('click', (e) => { const b = e.target.closest('[data-view]'); if (b) setView(b.dataset.view); });
     $('#tool-list').addEventListener('click', (e) => { const b = e.target.closest('[data-view]'); if (b) setView(b.dataset.view); });
@@ -1813,7 +1840,7 @@
     isInside, state, get audio() { return audio; }, decks, onDeck, levelGain: (t) => levelGain(t), saveSettings, setAppearance, setView, playQueue, reloadLibrary, renderStatus, renderArtPane,
     playRadio, renderSidebar: () => renderSidebar(), clearSearch: () => { $('#search').value = ''; state.search = ''; recompute(); },
     shortcuts, getInfo: (ids) => getInfo(ids), findMissingArt: () => findMissingArt(),
-    recompute: () => recompute(), applyLevel: () => { if (state.current) mods.eq.deckLevel(audio, levelGain(state.current)); }, currentSelection: () => currentSelection(), playTrack, jumpInQueue, isLastOfAlbum,
+    recompute: () => recompute(), historyStep, viewLabel: (v) => pageTitle(v), runCommand: (c) => runCommand(c), applyLevel: () => { if (state.current) mods.eq.deckLevel(audio, levelGain(state.current)); }, currentSelection: () => currentSelection(), playTrack, jumpInQueue, isLastOfAlbum,
     revealTrack: (id) => revealTrack(id), rate: (ids, r) => rate(ids, r), love: (ids, l) => love(ids, l), formatLine,
     onEqChange: () => { updateEqButton(); mods.settings.refreshEq(); },
   };
@@ -1904,6 +1931,7 @@
     ctx.artists = mods.artists;
     ctx.eq = mods.eq;
     ctx.colors = mods.colors;
+    ctx.interfaces = mods.interfaces;
     ctx.version = mods.version;
     state.upNext = Array.isArray(settings.upNext) ? settings.upNext.slice() : [];
     state.queueSource = settings.queueSource || '';

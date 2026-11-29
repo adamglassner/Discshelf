@@ -79,9 +79,10 @@ window.DSModules.colors = (ctx) => {
 
   function apply(rgb) {
     const root = document.documentElement.style;
-    if (!rgb) { for (const p of PROPS) root.removeProperty(p); return; }
+    // Accent and album colors belong to ByteHawk Default; the other interfaces keep their app's own colors.
+    if (!rgb || document.documentElement.dataset.ui !== 'bytehawk') { for (const p of PROPS) root.removeProperty(p); return; }
     const dark = /dark/.test(document.documentElement.dataset.theme);
-    const classic = document.documentElement.dataset.style === 'classic';
+    const classic = false;
     const c = fit(rgb, dark);
     const [h, s, l] = rgbToHsl(c);
     const accent = hex(c);

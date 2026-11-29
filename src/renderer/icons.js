@@ -42,6 +42,11 @@
     missing: s('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5"/><circle cx="12" cy="16.5" r=".6" fill="currentColor"/>'),
     viz: s('<path d="M3 12h2M7 8v8M11 4v16M15 7v10M19 10v4M21 12h0"/>'),
     lyrics: s('<path d="M4 6h10M4 10h10M4 14h6"/><path d="M18 19V9.5l3-1"/><circle cx="16.2" cy="19" r="1.8"/>'),
+    menu: s('<path d="M4 7h16M4 12h16M4 17h16"/>'),
+    chevronLeft: s('<path d="m14.5 6-6 6 6 6"/>'),
+    chevronRight: s('<path d="m9.5 6 6 6-6 6"/>'),
+    image: s('<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5-5 4 4 2.5-2.5L20 18"/>'),
+    sun: s('<circle cx="12" cy="12" r="4"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/>'),
     pencil: s('<path d="M14.5 5.5l4 4M4 20l1-5L15.5 4.5a1.4 1.4 0 0 1 2 0l2 2a1.4 1.4 0 0 1 0 2L9 19z"/>'),
     info: s('<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/>'),
   };

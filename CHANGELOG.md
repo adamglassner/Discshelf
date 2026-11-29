@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.8.0
+
+- **Interfaces.** The Modern / Classic / iTunes color styles are replaced by six interfaces. Each one changes the layout, the controls and the menus, not just the colors (**Settings → Interface**, or **View → Interface**):
+  - **ByteHawk Default:** the HawkLine layout of the other Bytehawk Studio apps. A dark sidebar holds the logo, search and navigation, the page title sits on top and the player runs along the bottom. It has light and dark mode, accent colors and Album colors.
+  - **Songbird:** Mozilla Songbird's look, in its charcoal or silver skin.
+  - **iTunes Modern:** iTunes 12, with the LCD, the Library / For You / Browse / Radio tabs and back / forward arrows. Light or dark.
+  - **iTunes Classic:** iTunes 7 to 10, with brushed metal, round buttons, the source list with the artwork below it, and the bottom button bar.
+  - **Windows Media Player Modern:** WMP 12, with the breadcrumb bar, Play / Lyrics / Now Playing tabs, the command bar and glass controls with a Stop button.
+  - **Windows Media Player Classic:** WMP 9, with the blue feature taskbar and round controls.
+- The menus are named the way each app named them (Controls and Advanced in iTunes, Play and Tools in Windows Media Player). A new **Tools** menu holds the Equalizer, Visualizer, Statistics, Duplicates and Missing Info. In ByteHawk Default they're all under the **Menu** button.
+- If you used Modern you now have ByteHawk Default, Classic becomes Songbird, and iTunes becomes iTunes Modern.
+- The song list fits narrow windows better: columns shrink further, and Plays and Format step aside when there isn't room.
+
 ## 0.7.0
 
 - **Discshelf is now DiscHawk**, to match the other Bytehawk Studio apps. Updating keeps everything: your library, playlists, ratings, play history, radio favorites and settings come over from Discshelf automatically, and the installer replaces the old Discshelf (shortcuts included).

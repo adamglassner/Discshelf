@@ -12,13 +12,13 @@ window.DSModules.settings = (ctx) => {
       <span class="switch"><input type="checkbox" id="${id}"${checked ? ' checked' : ''}><span></span></span>
     </label>`;
 
-  function styleTile(id, label, desc) {
-    const on = (state.settings.style || 'modern') === id;
-    return `<button type="button" class="style-tile${on ? ' on' : ''}" data-style="${id}" aria-pressed="${on}">
-      <span class="style-preview ${id}" aria-hidden="true">
-        <span class="sp-bar"></span><span class="sp-side"></span><span class="sp-list"><i></i><i class="sel"></i><i></i><i></i></span>
-      </span>
-      <span class="style-name">${label}</span><span class="style-desc">${desc}</span></button>`;
+  /** A tile with a little drawing of the interface's layout. */
+  function interfaceTile(u) {
+    const on = ctx.interfaces.current().id === u.id;
+    return `<button type="button" class="style-tile${on ? ' on' : ''}" data-ui-pick="${u.id}" aria-pressed="${on}">
+      <span class="ui-prev ${u.id}" aria-hidden="true"><i class="p-top"></i><i class="p-nav"></i><i class="p-task"></i><i class="p-side"></i>
+        <i class="p-list"><b></b><b class="sel"></b><b></b><b></b><b></b></i><i class="p-bot"><u></u></i></span>
+      <span class="style-name">${esc(u.name)}</span><span class="style-desc">${esc(u.blurb)}</span></button>`;
   }
 
   function seg(name, value, options) {
@@ -64,6 +64,7 @@ window.DSModules.settings = (ctx) => {
 
   function render() {
     const s = state.settings;
+    const ui = ctx.interfaces.current();
     const missing = ctx.albums.all().filter((a) => !a.artTrack && a.title).length;
     const folders = state.folders.length
       ? state.folders.map((f) => {
@@ -78,18 +79,17 @@ window.DSModules.settings = (ctx) => {
         <h1>Settings</h1>
 
         <section class="set-card" id="set-appearance">
-          <h2>Appearance</h2>
-          <div class="style-tiles">
-            ${styleTile('modern', 'Modern', 'Clean and flat')}
-            ${styleTile('classic', 'Classic', 'Songbird’s glossy look and colors')}
-            ${styleTile('itunes', 'iTunes', 'Bright white, like iTunes 12')}
-          </div>
-          <div class="set-row"><span class="set-text"><span class="set-label">Light or dark</span></span>
-            ${seg('mode', s.theme || 'system', [['system', 'Follow Windows'], ['light', 'Light'], ['dark', 'Dark']])}</div>
-          <div class="set-row"><span class="set-text"><span class="set-label">Accent color</span>
+          <h2>Interface</h2>
+          <p class="set-hint set-lead">Each interface changes how DiscHawk looks and is laid out: the menus, the controls and where everything sits. Your library, playlists and settings stay the same.</p>
+          <div class="style-tiles ui-tiles">${ctx.interfaces.LIST.map(interfaceTile).join('')}</div>
+          ${ui.modes.length > 1
+            ? `<div class="set-row"><span class="set-text"><span class="set-label">Light or dark</span>${ui.modeNames ? `<span class="set-hint">Light is Songbird’s ${ui.modeNames.light.toLowerCase()} skin; dark is its ${ui.modeNames.dark.toLowerCase()} one.</span>` : ''}</span>
+              ${seg('mode', s.theme || 'system', [['system', 'Follow Windows'], ['light', ui.modeNames ? ui.modeNames.light : 'Light'], ['dark', ui.modeNames ? ui.modeNames.dark : 'Dark']])}</div>`
+            : `<div class="set-row"><span class="set-text"><span class="set-label">Light or dark</span><span class="set-hint">${esc(ui.short || ui.name)} has one look, just like the original.</span></span></div>`}
+          ${ui.accent ? `<div class="set-row"><span class="set-text"><span class="set-label">Accent color</span>
             <span class="set-hint">Used for buttons, the seek bar and the song that’s playing.</span></span>
             <div class="swatches" role="radiogroup">${ctx.colors.ACCENTS.map(([c, label]) => `<button type="button" class="swatch${c ? '' : ' theme'}" role="radio" data-accent="${c}" aria-checked="${(s.accent || '') === c}" title="${label}" style="${c ? `--sw:${c}` : ''}"></button>`).join('')}</div></div>
-          ${toggle('set-albumcolors', !!s.albumColors, 'Album colors', 'Tint DiscHawk with the colors of the album that’s playing.')}
+          ${toggle('set-albumcolors', !!s.albumColors, 'Album colors', 'Tint DiscHawk with the colors of the album that’s playing.')}` : ''}
         </section>
 
         <section class="set-card">
@@ -187,8 +187,8 @@ window.DSModules.settings = (ctx) => {
     const view = $('#settings-view');
     view.addEventListener('click', async (e) => {
       const t = e.target;
-      const style = t.closest('.style-tile[data-style]');
-      if (style) { ctx.setAppearance({ style: style.dataset.style }); render(); return; }
+      const pick = t.closest('[data-ui-pick]');
+      if (pick) { ctx.setAppearance({ style: pick.dataset.uiPick }); render(); return; }
       const acc = t.closest('[data-accent]');
       if (acc) { ctx.saveSettings({ accent: acc.dataset.accent }); ctx.colors.update(); render(); return; }
       const lv = t.closest('.seg [data-level]');
