@@ -12,11 +12,11 @@ A music player for the music on your computer, from Bytehawk Studio. Pick the **
 | **Windows Media Player Classic** | **Choosing an interface** |
 | ![Windows Media Player Classic](docs/screenshots/interface-wmp-classic.png) | ![Settings](docs/screenshots/settings-interfaces.png) |
 
-- **ByteHawk Default** uses HawkLine, the Bytehawk Studio layout: a dark sidebar with the logo, search and menu on the left, the page title on top and the player along the bottom. Light or dark, with a choice of accent colors or **Album colors**.
-- **Songbird**: Mozilla Songbird's layout, with glossy controls, the service pane and filter panes, in its charcoal or silver skin.
+- **ByteHawk Default** uses HawkLine, the Bytehawk Studio layout: a dark sidebar with the logo, search and menu on the left, the page title on top, a modern song list with album art, and the player along the bottom. Light or dark, with a choice of accent colors or **Album colors**.
+- **Songbird**: Mozilla Songbird's layout, with glossy controls, the service pane and the Genre / Artist / Album filter panes (only Songbird has them), in its charcoal or silver skin.
 - **iTunes Modern**: iTunes 12, with the LCD up top, the Library / For You / Browse / Radio tabs, back and forward arrows, and a clean sidebar. Light or dark.
 - **iTunes Classic**: iTunes 7 to 10, with brushed metal, round buttons, the source list with the artwork under it, and the + / shuffle / repeat bar along the bottom.
-- **Windows Media Player Modern**: WMP 12 from Windows 7, with the breadcrumb bar, the Play / Lyrics / Now Playing tabs, the command bar and the glass controls along the bottom (Stop included).
+- **Windows Media Player Modern**: WMP 12 from Windows 7, with the breadcrumb bar, the Play / Lyrics / Now Playing tabs, the command bar, WMP's columns, the list pane on the right, and the glass controls along the bottom (Stop included).
 - **Windows Media Player Classic**: WMP 9 from Windows XP, with the blue feature taskbar (Now Playing, Media Library, Radio Tuner, Skin Chooser…) and the round controls along the bottom.
 
 | Albums | Artists | Radio |

@@ -10,7 +10,7 @@ window.DSModules.lyrics = (ctx) => {
   let userScrolledAt = 0;
   let raf = 0;
 
-  const visible = () => state.artMode === 'lyrics' && state.settings.showArtPane && !$('#art-lyrics').hidden;
+  const visible = () => state.artMode === 'lyrics' && ctx.artVisible() && !$('#art-lyrics').hidden;
 
   function load(t) {
     if (!cache.has(t.id)) {

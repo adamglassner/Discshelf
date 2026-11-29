@@ -6,7 +6,7 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const collator = new Intl.Collator(undefined, { sensitivity: 'base', numeric: true });
-  const ROW_H = 28;
+  let ROW_H = 28; // follows --row-h, which each interface sets
   const RECENT_DAYS = 30;
   const DRAG_IDS = 'application/x-dischawk-ids'; // songs being dragged (to playlists, Up Next)
 
@@ -132,6 +132,7 @@
     if (!mods.interfaces) { mods.interfaces = window.DSModules.interfaces(ctx); mods.interfaces.build(); }
     mods.interfaces.apply(dark);
     if (mods.colors) mods.colors.update();
+    if (mods.queue && state.settings.sidebarWidth) { applyLayout(); renderArtPane(); }
     const cs = getComputedStyle(document.documentElement);
     api.setTitleBar({ color: cs.getPropertyValue('--titlebar-bg').trim(), symbolColor: cs.getPropertyValue('--titlebar-fg').trim() });
   }
@@ -490,6 +491,9 @@
     recompute();
   }
 
+  /** ByteHawk Default shows album art and the artist in the title column. */
+  let thumbs = false;
+
   function rowHtml(t, i) {
     const playing = state.current && state.current.id === t.id;
     const cls = `tl-row ${i % 2 ? 'odd' : 'even'}${playing ? ' playing' : ''}${state.selected.has(t.id) ? ' selected' : ''}`;
@@ -498,7 +502,7 @@
     return `<div class="${cls}" data-i="${i}" role="row" draggable="true" aria-selected="${state.selected.has(t.id)}">
       <div class="c ind" data-icon="${icon}">${icon ? I[icon] : ''}</div>
       <div class="c right dim">${track}</div>
-      <div class="c">${esc(t.title)}</div>
+      <div class="c ttl">${thumbs ? `<span class="tl-thumb">${t.art ? `<img src="${esc(artUrl(t))}" alt="" loading="lazy">` : ''}</span>` : ''}<span class="tl-name">${esc(t.title)}</span>${thumbs ? `<span class="tl-sub">${esc(t.artist || '')}</span>` : ''}</div>
       <div class="c love${t.loved ? ' on' : ''}" data-love title="${t.loved ? 'Loved (click to unlove)' : 'Love'}">${t.loved ? I.heartFill : I.heart}</div>
       <div class="c right dim">${t.duration ? fmtTime(t.duration) : ''}</div>
       <div class="c">${esc(t.artist)}</div>
@@ -755,8 +759,28 @@
 
   const placeholderArt = () => I.disc;
 
+  /** Whether the art pane shows. Each interface remembers its own choice (iTunes 12 and WMP 9 have none by default). */
+  function artVisible() {
+    const ui = mods.interfaces ? mods.interfaces.current() : null;
+    const own = (state.settings.artPaneUi || {})[ui ? ui.id : ''];
+    return own !== undefined ? !!own : ui ? ui.artPane !== false : state.settings.showArtPane !== false;
+  }
+
+  /** WMP 12's list pane: Up Next docked on the right (unless the art pane is showing lyrics there). */
+  function listPaneDocked() {
+    const ui = mods.interfaces ? mods.interfaces.current() : null;
+    return !!(ui && ui.listPane && state.settings.wmListPane !== false && !artVisible());
+  }
+
+  function setArtVisible(on) {
+    const ui = mods.interfaces.current();
+    saveSettings({ artPaneUi: { ...(state.settings.artPaneUi || {}), [ui.id]: !!on }, showArtPane: !!on });
+    applyLayout();
+    renderArtPane();
+  }
+
   function renderArtPane(selectedId) {
-    if (!state.settings.showArtPane) return;
+    if (!artVisible()) return;
     const lyr = state.artMode === 'lyrics';
     $('#art-frame').hidden = lyr;
     $('#art-info').hidden = lyr;
@@ -1644,8 +1668,13 @@
     root.setProperty('--sidebar-w', `${s.sidebarWidth}px`);
     root.setProperty('--art-w', `${s.artPaneWidth}px`);
     root.setProperty('--filter-h', `${s.filterHeight}px`);
-    $('#main').classList.toggle('no-art', !s.showArtPane);
+    const docked = listPaneDocked();
+    $('#main').classList.toggle('no-art', !artVisible() && !docked);
+    $('#main').classList.toggle('dock-queue', docked);
+    if (mods.queue) mods.queue.dock(docked);
     $('#content').classList.toggle('no-filters', !s.showFilters);
+    ROW_H = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--row-h')) || 28;
+    thumbs = document.documentElement.dataset.ui === 'bytehawk';
     renderRows(true);
   }
 
@@ -1688,7 +1717,7 @@
       case 'shuffleIds': playQueue(arg, -1, { shuffle: true }); break;
       case 'findMissingArt': findMissingArt(); break;
       case 'showFilters': saveSettings({ showFilters: arg }); applyLayout(); break;
-      case 'showArtPane': saveSettings({ showArtPane: arg }); applyLayout(); renderArtPane(); break;
+      case 'showArtPane': setArtVisible(arg); break;
       case 'focusSearch': $('#search').focus(); $('#search').select(); break;
       case 'revealPlaying': revealPlaying(); break;
       case 'playPause': playPause(); break;
@@ -1709,7 +1738,12 @@
       case 'deletePlaylist': mods.playlists.remove(arg); break;
       case 'playNext': mods.queue.playNext(arg); break;
       case 'addUpNext': mods.queue.add(arg); break;
-      case 'toggleQueue': mods.queue.toggle(); break;
+      case 'toggleQueue':
+        if (mods.interfaces.current().listPane) {
+          // WMP 12's Play tab: show the list pane (switching away from lyrics), or hide it.
+          if (artVisible()) { saveSettings({ wmListPane: true }); setArtVisible(false); } else { saveSettings({ wmListPane: !listPaneDocked() }); applyLayout(); }
+        } else mods.queue.toggle();
+        break;
       case 'rate': rate(arg.ids, arg.rating); break;
       case 'love': love(arg.ids, arg.loved); break;
       case 'sleep': mods.sleep.set(arg); break;
@@ -1840,7 +1874,7 @@
     isInside, state, get audio() { return audio; }, decks, onDeck, levelGain: (t) => levelGain(t), saveSettings, setAppearance, setView, playQueue, reloadLibrary, renderStatus, renderArtPane,
     playRadio, renderSidebar: () => renderSidebar(), clearSearch: () => { $('#search').value = ''; state.search = ''; recompute(); },
     shortcuts, getInfo: (ids) => getInfo(ids), findMissingArt: () => findMissingArt(),
-    recompute: () => recompute(), historyStep, viewLabel: (v) => pageTitle(v), runCommand: (c) => runCommand(c), applyLevel: () => { if (state.current) mods.eq.deckLevel(audio, levelGain(state.current)); }, currentSelection: () => currentSelection(), playTrack, jumpInQueue, isLastOfAlbum,
+    recompute: () => recompute(), artVisible: () => artVisible(), historyStep, viewLabel: (v) => pageTitle(v), runCommand: (c) => runCommand(c), applyLevel: () => { if (state.current) mods.eq.deckLevel(audio, levelGain(state.current)); }, currentSelection: () => currentSelection(), playTrack, jumpInQueue, isLastOfAlbum,
     revealTrack: (id) => revealTrack(id), rate: (ids, r) => rate(ids, r), love: (ids, l) => love(ids, l), formatLine,
     onEqChange: () => { updateEqButton(); mods.settings.refreshEq(); },
   };
@@ -1850,7 +1884,7 @@
   }
 
   function showLyrics() {
-    if (!state.settings.showArtPane) { saveSettings({ showArtPane: true }); applyLayout(); }
+    if (!artVisible()) setArtVisible(true);
     state.artMode = 'lyrics';
     for (const t of $$('.art-tabs [data-artmode]')) t.setAttribute('aria-selected', String(t.dataset.artmode === 'lyrics'));
     renderArtPane();

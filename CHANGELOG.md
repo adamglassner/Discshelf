@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.8.1
+
+- **Each interface shows only what its app had.** The Genre / Artist / Album panes are only in **Songbird** now.
+  - **iTunes Modern** has no artwork pane, like iTunes 12. Its song list uses iTunes' columns: Name, Time, Artist, Album, Genre, ♥, Plays.
+  - **iTunes Classic** lists Name, Time, Artist, Album, Genre, Rating, Plays.
+  - **Windows Media Player Modern** uses WMP's columns (Album, #, Title, Length, Rating, Contributing artist). WMP 12's **list pane** on the right shows what's playing and what's next: the **Play** tab shows or hides it, and **Lyrics** swaps it for the lyrics.
+  - **Windows Media Player Classic** lists Title, Artist, Album, Rating, Genre, Length, with no artwork pane.
+  - The iTunes and Windows Media Player sidebars drop the Tools and Music folders sections. Everything is still in the menus (Tools → Settings…), and in Skin Chooser for WMP Classic.
+- **ByteHawk Default** has a modern song list: album art beside each title with the artist underneath, roomier rows and a softer highlight.
+- Each interface remembers whether its artwork pane is open (View → Album Art Pane).
+- Fixed: turning off the filter panes in Songbird could leave the song list empty; the column headings now always line up with the columns.
+
 ## 0.8.0
 
 - **Interfaces.** The Modern / Classic / iTunes color styles are replaced by six interfaces. Each one changes the layout, the controls and the menus, not just the colors (**Settings → Interface**, or **View → Interface**):

@@ -19,7 +19,7 @@ window.DSModules.interfaces = (ctx) => {
     },
     {
       id: 'itunes-modern', name: 'iTunes Modern', blurb: 'iTunes 12: the LCD up top, the Library / For You / Radio tabs and a clean sidebar.',
-      modes: ['light', 'dark'],
+      modes: ['light', 'dark'], artPane: false,
       menus: [['file', 'File'], ['view', 'View'], ['playback', 'Controls'], ['tools', 'Tools'], ['help', 'Help']],
     },
     {
@@ -29,12 +29,12 @@ window.DSModules.interfaces = (ctx) => {
     },
     {
       id: 'wmp-modern', name: 'Windows Media Player Modern', short: 'WMP Modern', blurb: 'Windows Media Player 12 (Windows 7): the breadcrumb bar, the Play tab and glass controls along the bottom.',
-      modes: ['light'],
+      modes: ['light'], artPane: false, listPane: true,
       menus: [['file', 'File'], ['view', 'View'], ['playback', 'Play'], ['tools', 'Tools'], ['help', 'Help']],
     },
     {
       id: 'wmp-classic', name: 'Windows Media Player Classic', short: 'WMP Classic', blurb: 'Windows Media Player 9 (Windows XP): the blue feature taskbar and round controls.',
-      modes: ['light'],
+      modes: ['light'], artPane: false,
       menus: [['file', 'File'], ['view', 'View'], ['playback', 'Play'], ['tools', 'Tools'], ['help', 'Help']],
     },
   ];
@@ -60,6 +60,11 @@ window.DSModules.interfaces = (ctx) => {
   function build() {
     const app = $('#app');
     const el = (tag, id, cls, html = '') => { const e = document.createElement(tag); e.id = id; e.className = cls; e.innerHTML = html; return e; };
+
+    // Name the sidebar sections so interfaces can leave out the ones their app never had.
+    $('#playlist-list').closest('.side-section').classList.add('sec-playlists');
+    $('#tool-list').closest('.side-section').classList.add('sec-tools');
+    $('#folder-list').closest('.side-section').classList.add('sec-folders');
 
     // HawkLine: logo at the top of the sidebar, page title + menu button in the title bar, light/dark in the sidebar footer.
     $('#sidebar').prepend(el('div', 'hl-brand', 'ui-only hl', `${mark}<span>DiscHawk</span>`));
@@ -110,7 +115,7 @@ window.DSModules.interfaces = (ctx) => {
       if (b.dataset.go) { ctx.setView(b.dataset.go); return; }
       const c = b.dataset.cmd;
       if (c === 'back' || c === 'forward') { ctx.historyStep(c === 'back' ? -1 : 1); return; }
-      if (c === 'showArtPane') { ctx.runCommand({ name: 'showArtPane', arg: !state.settings.showArtPane }); return; }
+      if (c === 'showArtPane') { ctx.runCommand({ name: 'showArtPane', arg: !ctx.artVisible() }); return; }
       if (c === 'addMusic') { ctx.api.popupMenu('file', b.getBoundingClientRect().left, b.getBoundingClientRect().bottom + 2); return; }
       ctx.runCommand({ name: c, arg: c === 'newPlaylist' ? [] : undefined });
     });

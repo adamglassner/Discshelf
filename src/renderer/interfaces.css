@@ -412,3 +412,118 @@
 [data-ui="wmp-classic"] #volume::-webkit-slider-runnable-track { height: 4px; border: 1px solid #0f2a66; background: linear-gradient(to right, #b7f07a 0, #63b62a var(--pct), #19336b var(--pct), #19336b 100%); }
 [data-ui="wmp-classic"] #volume::-webkit-slider-thumb { opacity: 1; }
 [data-ui="wmp-classic"] .side-item.active svg, [data-ui="itunes-classic"] .side-item.active svg { color: #fff; }
+
+/* ================================================================ 0.8.1: each interface shows only what its app had */
+
+/* Genre / Artist / Album panes are a Songbird thing. */
+html:not([data-ui="songbird"]) #filters, html:not([data-ui="songbird"]) #content > .splitter.horiz { display: none; }
+html:not([data-ui="songbird"]) #content { grid-template-rows: minmax(0, 1fr); }
+
+/* Title cell: album art and the artist only show in ByteHawk Default. */
+.tl-row .c.ttl .tl-thumb, .tl-row .c.ttl .tl-sub { display: none; }
+
+/* Sidebar sections the old apps never had (their menus still reach everything). */
+[data-ui="itunes-modern"] .sec-tools, [data-ui="itunes-modern"] .sec-folders, [data-ui="itunes-modern"] .side-actions,
+[data-ui="itunes-classic"] .sec-tools, [data-ui="itunes-classic"] .sec-folders, [data-ui="itunes-classic"] .side-actions,
+[data-ui="wmp-modern"] .sec-tools, [data-ui="wmp-modern"] .sec-folders, [data-ui="wmp-modern"] .side-actions,
+[data-ui="wmp-classic"] .sec-tools, [data-ui="wmp-classic"] .sec-folders, [data-ui="wmp-classic"] .side-actions { display: none; }
+[data-ui="itunes-classic"] #sidebar #artpane { margin-top: auto; }
+
+/* ---------------------------------------------------------------- column sets
+   Cells, in order: 1 now-playing, 2 #, 3 title, 4 heart, 5 time, 6 artist, 7 album, 8 genre, 9 year, 10 rating, 11 plays, 12 format */
+
+/* iTunes 12 Songs: Name, Time, Artist, Album, Genre, ♥, Plays */
+[data-ui="itunes-modern"] { --row-h: 24px; }
+[data-ui="itunes-modern"] .tl-head, [data-ui="itunes-modern"] .tl-row { grid-template-columns: 26px minmax(150px, 2.2fr) 52px minmax(100px, 1.4fr) minmax(100px, 1.4fr) minmax(70px, .8fr) 30px 50px; }
+[data-ui="itunes-modern"] :is(.tl-head, .tl-row) > :is(:nth-child(2), :nth-child(9), :nth-child(10), :nth-child(12)) { display: none; }
+[data-ui="itunes-modern"] :is(.tl-head, .tl-row) > :nth-child(1) { order: 1; }
+[data-ui="itunes-modern"] :is(.tl-head, .tl-row) > :nth-child(3) { order: 2; }
+[data-ui="itunes-modern"] :is(.tl-head, .tl-row) > :nth-child(5) { order: 3; }
+[data-ui="itunes-modern"] :is(.tl-head, .tl-row) > :nth-child(6) { order: 4; }
+[data-ui="itunes-modern"] :is(.tl-head, .tl-row) > :nth-child(7) { order: 5; }
+[data-ui="itunes-modern"] :is(.tl-head, .tl-row) > :nth-child(8) { order: 6; }
+[data-ui="itunes-modern"] :is(.tl-head, .tl-row) > :nth-child(4) { order: 7; }
+[data-ui="itunes-modern"] :is(.tl-head, .tl-row) > :nth-child(11) { order: 8; }
+[data-ui="itunes-modern"] .tl-row { font-size: 12.5px; }
+[data-ui="itunes-modern"] .tl-head { height: 24px; font-weight: 400; color: var(--muted); }
+
+/* iTunes 7–10: Name, Time, Artist, Album, Genre, Rating, Plays */
+[data-ui="itunes-classic"] .tl-head, [data-ui="itunes-classic"] .tl-row { grid-template-columns: 24px minmax(150px, 2.2fr) 50px minmax(100px, 1.4fr) minmax(100px, 1.4fr) minmax(70px, .8fr) 78px 50px; }
+[data-ui="itunes-classic"] :is(.tl-head, .tl-row) > :is(:nth-child(2), :nth-child(4), :nth-child(9), :nth-child(12)) { display: none; }
+[data-ui="itunes-classic"] .tl-row .star:not(.on) { opacity: 0; }
+[data-ui="itunes-classic"] .tl-row.selected .star:not(.on), [data-ui="itunes-classic"] .tl-row:hover .star:not(.on) { opacity: .5; }
+
+/* WMP 12: Album, #, Title, Length, Rating, Contributing artist */
+[data-ui="wmp-modern"] { --row-h: 24px; }
+[data-ui="wmp-modern"] .tl-head, [data-ui="wmp-modern"] .tl-row { grid-template-columns: 22px minmax(120px, 1.3fr) 34px minmax(150px, 2fr) 60px 80px minmax(110px, 1.3fr); }
+[data-ui="wmp-modern"] :is(.tl-head, .tl-row) > :is(:nth-child(4), :nth-child(8), :nth-child(9), :nth-child(11), :nth-child(12)) { display: none; }
+[data-ui="wmp-modern"] :is(.tl-head, .tl-row) > :nth-child(1) { order: 1; }
+[data-ui="wmp-modern"] :is(.tl-head, .tl-row) > :nth-child(7) { order: 2; }
+[data-ui="wmp-modern"] :is(.tl-head, .tl-row) > :nth-child(2) { order: 3; }
+[data-ui="wmp-modern"] :is(.tl-head, .tl-row) > :nth-child(3) { order: 4; }
+[data-ui="wmp-modern"] :is(.tl-head, .tl-row) > :nth-child(5) { order: 5; }
+[data-ui="wmp-modern"] :is(.tl-head, .tl-row) > :nth-child(10) { order: 6; }
+[data-ui="wmp-modern"] :is(.tl-head, .tl-row) > :nth-child(6) { order: 7; }
+[data-ui="wmp-modern"] .tl-row .star { color: #f2b01e; }
+[data-ui="wmp-modern"] .tl-row .star:not(.on) { opacity: .35; color: #9aa6b6; }
+[data-ui="wmp-modern"] .tl-row.odd { background: var(--list-bg); }
+[data-ui="wmp-modern"] .tl-row .c.right.dim { text-align: left; }
+
+/* WMP 9: Title, Artist, Album, Rating, Genre, Length */
+[data-ui="wmp-classic"] .tl-head, [data-ui="wmp-classic"] .tl-row { grid-template-columns: 22px minmax(150px, 2fr) minmax(100px, 1.3fr) minmax(100px, 1.3fr) 80px minmax(70px, .8fr) 54px; }
+[data-ui="wmp-classic"] :is(.tl-head, .tl-row) > :is(:nth-child(2), :nth-child(4), :nth-child(9), :nth-child(11), :nth-child(12)) { display: none; }
+[data-ui="wmp-classic"] :is(.tl-head, .tl-row) > :nth-child(1) { order: 1; }
+[data-ui="wmp-classic"] :is(.tl-head, .tl-row) > :nth-child(3) { order: 2; }
+[data-ui="wmp-classic"] :is(.tl-head, .tl-row) > :nth-child(6) { order: 3; }
+[data-ui="wmp-classic"] :is(.tl-head, .tl-row) > :nth-child(7) { order: 4; }
+[data-ui="wmp-classic"] :is(.tl-head, .tl-row) > :nth-child(10) { order: 5; }
+[data-ui="wmp-classic"] :is(.tl-head, .tl-row) > :nth-child(8) { order: 6; }
+[data-ui="wmp-classic"] :is(.tl-head, .tl-row) > :nth-child(5) { order: 7; }
+[data-ui="wmp-classic"] .tl-row .star { color: #e3a21a; }
+[data-ui="wmp-classic"] .tl-row .star:not(.on) { opacity: .3; color: #777; }
+
+/* ---------------------------------------------------------------- WMP 12 list pane (Up Next docked on the right) */
+[data-ui="wmp-modern"] #main.dock-queue #queue-panel {
+  position: static; inset: auto; width: auto; z-index: auto; border-radius: 0; box-shadow: none; border: 0;
+  background: #f3f7fc; padding: 0 0 10px; display: flex;
+}
+[data-ui="wmp-modern"] #main.dock-queue #queue-panel .q-head { background: linear-gradient(#fbfdff, #e7eff8); border-bottom: 1px solid #d3deeb; top: 0; padding: 8px 12px; }
+[data-ui="wmp-modern"] #main.dock-queue #queue-panel .q-head h2 { font-family: var(--font); font-size: 13px; color: #1e395b; }
+[data-ui="wmp-modern"] #main.dock-queue #queue-panel .q-label { color: #4c607a; text-transform: none; letter-spacing: 0; font-size: 12px; }
+[data-ui="wmp-modern"] #main.dock-queue #queue-panel .q-now { background: #fff; border-bottom: 1px solid #dfe6ee; padding-bottom: 8px; }
+[data-ui="wmp-modern"] #main.dock-queue #queue-panel .q-row:hover { background: #e5f3ff; }
+[data-ui="wmp-modern"] #main.dock-queue #queue-panel .q-art { border-radius: 2px; }
+[data-ui="wmp-modern"] #main.dock-queue #artpane { display: none; }
+[data-ui="wmp-modern"] #main.dock-queue { grid-template-columns: var(--sidebar-w) 1px minmax(0, 1fr) 1px var(--art-w); }
+
+/* ---------------------------------------------------------------- ByteHawk Default: a modern song list */
+[data-ui="bytehawk"] { --row-h: 54px; }
+[data-ui="bytehawk"] .tl-head, [data-ui="bytehawk"] .tl-row { grid-template-columns: 34px 38px minmax(200px, 2.6fr) minmax(110px, 1.5fr) minmax(70px, .8fr) 32px 82px 58px; }
+[data-ui="bytehawk"] :is(.tl-head, .tl-row) > :is(:nth-child(6), :nth-child(9), :nth-child(11), :nth-child(12)) { display: none; }
+[data-ui="bytehawk"] :is(.tl-head, .tl-row) > :nth-child(1) { order: 1; }
+[data-ui="bytehawk"] :is(.tl-head, .tl-row) > :nth-child(2) { order: 2; }
+[data-ui="bytehawk"] :is(.tl-head, .tl-row) > :nth-child(3) { order: 3; }
+[data-ui="bytehawk"] :is(.tl-head, .tl-row) > :nth-child(7) { order: 4; }
+[data-ui="bytehawk"] :is(.tl-head, .tl-row) > :nth-child(8) { order: 5; }
+[data-ui="bytehawk"] :is(.tl-head, .tl-row) > :nth-child(4) { order: 6; }
+[data-ui="bytehawk"] :is(.tl-head, .tl-row) > :nth-child(10) { order: 7; }
+[data-ui="bytehawk"] :is(.tl-head, .tl-row) > :nth-child(5) { order: 8; }
+[data-ui="bytehawk"] .tl-head { height: 40px; border-bottom: 1px solid var(--border); padding-left: 10px; padding-right: 22px; }
+[data-ui="bytehawk"] .tl-rows { padding: 0 12px 0 10px; }
+[data-ui="bytehawk"] .tl-row { border: 0; border-radius: 10px; background: transparent; font-size: 13.5px; }
+[data-ui="bytehawk"] .tl-row.odd, [data-ui="bytehawk"] .tl-row.even { background: transparent; }
+[data-ui="bytehawk"] .tl-row:hover { background: var(--list-hover); }
+[data-ui="bytehawk"] .tl-row.selected, [data-ui="bytehawk"] #tracklist:focus-within .tl-row.selected { background: var(--pane-active); color: var(--fg); }
+[data-ui="bytehawk"] #tracklist:focus-within .tl-row.selected .c.dim, [data-ui="bytehawk"] #tracklist:focus-within .tl-row.selected .c.ind { color: var(--muted); }
+[data-ui="bytehawk"] #tracklist:focus-within .tl-row.selected .star.on { color: var(--accent); }
+[data-ui="bytehawk"] .tl-row .c.ttl { display: grid; grid-template-columns: 40px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 12px; align-items: center; overflow: hidden; }
+[data-ui="bytehawk"] .tl-row .c.ttl .tl-thumb { display: grid; place-items: center; grid-row: 1 / 3; width: 40px; height: 40px; border-radius: 7px; overflow: hidden; background: var(--art-placeholder); }
+[data-ui="bytehawk"] .tl-row .c.ttl .tl-thumb img { width: 100%; height: 100%; object-fit: cover; }
+[data-ui="bytehawk"] .tl-row .c.ttl .tl-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; align-self: end; }
+[data-ui="bytehawk"] .tl-row .c.ttl .tl-sub { display: block; font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; align-self: start; font-weight: 400; }
+[data-ui="bytehawk"] .tl-row.playing .c.ttl .tl-name { color: var(--playing-fg); }
+[data-ui="bytehawk"] .tl-row.playing { color: inherit; font-weight: 400; }
+[data-ui="bytehawk"] .tl-row.playing .c.dim { color: var(--muted); opacity: 1; }
+[data-ui="bytehawk"] .tl-row .c.ind { padding-left: 12px; }
+[data-ui="bytehawk"] .tl-row .c.love { opacity: 0; }
+[data-ui="bytehawk"] .tl-row:hover .c.love, [data-ui="bytehawk"] .tl-row .c.love.on { opacity: 1; }

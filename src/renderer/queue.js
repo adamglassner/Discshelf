@@ -74,14 +74,23 @@ window.DSModules.queue = (ctx) => {
     const dur = next.reduce((s, t) => s + (t.duration || 0), 0);
     const cur = state.current;
     panel.innerHTML = `
-      <div class="q-head"><h2>Up Next</h2>
+      <div class="q-head"><h2>${docked ? 'Play list' : 'Up Next'}</h2>
         <button type="button" class="linkbtn" id="q-clear"${next.length ? '' : ' hidden'}>Clear</button>
-        <button type="button" class="ibtn small" id="q-close" aria-label="Close">${I.close}</button></div>
+        ${docked ? '' : `<button type="button" class="ibtn small" id="q-close" aria-label="Close">${I.close}</button>`}</div>
       ${cur ? `<div class="q-now"><div class="q-label">Now playing</div>${row(cur, 0, 'now')}</div>` : ''}
       <div class="q-label">${next.length ? `Up Next · ${plural(next.length, 'song', 'songs')}, ${fmtTotal(dur)}` : 'Up Next'}</div>
       <div class="q-list" id="q-next">${next.length ? next.map((t, i) => row(t, i, 'next')).join('')
         : '<p class="q-empty">Right-click a song, album or playlist and choose <b>Play Next</b> or <b>Add to Up Next</b>. You can also drag songs here.</p>'}</div>
       ${then.length ? `<div class="q-label">Then from ${esc(state.queueSource || 'your list')}</div><div class="q-list">${then.map((t, i) => row(t, i, 'then')).join('')}</div>` : ''}`;
+  }
+
+  /** Docked: always open as WMP 12's list pane, beside the songs instead of floating over them. */
+  let docked = false;
+  function dock(on) {
+    if (docked === on) return;
+    docked = on;
+    if (on) open = true; else open = false;
+    render();
   }
 
   function toggle(force) {
@@ -91,7 +100,7 @@ window.DSModules.queue = (ctx) => {
 
   function setup() {
     $('#btn-queue').innerHTML = I.queue;
-    $('#btn-queue').addEventListener('click', () => toggle());
+    $('#btn-queue').addEventListener('click', () => ctx.runCommand({ name: 'toggleQueue' }));
     const panel = $('#queue-panel');
     let dragFrom = -1;
     panel.addEventListener('click', (e) => {
@@ -154,5 +163,5 @@ window.DSModules.queue = (ctx) => {
     });
   }
 
-  return { setup, render, toggle, playNext, add, take, peek, thenPlaying, count: () => list().length };
+  return { setup, render, toggle, dock, playNext, add, take, peek, thenPlaying, count: () => list().length };
 };
