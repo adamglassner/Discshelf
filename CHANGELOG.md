@@ -1,17 +1,21 @@
 # Changelog
 
+## 0.9.1
+
+- The interface descriptions in Settings now just describe each look.
+
 ## 0.9.0
 
 - **Two new interfaces** (Settings → Interface, or View → Interface):
-  - **RealPlayer:** the RealPlayer 8 look, with a graphite metal player, big round silver buttons and Stop. The dark clip-info display shows Title and Author. The **Channels** bar under the player turns your radio favorites into one-click preset buttons, next to Songs / Albums / Artists / Radio. The menus include **Favorites**, and the columns are #, Title, Artist, Album, Genre, Length.
-  - **RealOne:** the RealOne Player look, in dark charcoal and blue. It has a glowing blue Play button and tabs across the top (My Library, Albums, Artists, Radio, Guide). The **Now Playing** list is docked on the right (the Now Playing button shows or hides it), and the columns are Title, Artist, Album, Genre, Length, Rating.
+  - **RealPlayer:** a graphite metal player, big round silver buttons and Stop. The dark clip-info display shows Title and Author. The **Channels** bar under the player turns your radio favorites into one-click preset buttons, next to Songs / Albums / Artists / Radio. The menus include **Favorites**, and the columns are #, Title, Artist, Album, Genre, Length.
+  - **RealOne:** dark charcoal and blue. It has a glowing blue Play button and tabs across the top (My Library, Albums, Artists, Radio, Guide). The **Now Playing** list is docked on the right (the Now Playing button shows or hides it), and the columns are Title, Artist, Album, Genre, Length, Rating.
 
 ## 0.8.1
 
 - **Each interface shows only what its app had.** The Genre / Artist / Album panes are only in **Songbird** now.
-  - **iTunes Modern** has no artwork pane, like iTunes 12. Its song list uses iTunes' columns: Name, Time, Artist, Album, Genre, ♥, Plays.
+  - **iTunes Modern** has no artwork pane. Its song list uses these columns: Name, Time, Artist, Album, Genre, ♥, Plays.
   - **iTunes Classic** lists Name, Time, Artist, Album, Genre, Rating, Plays.
-  - **Windows Media Player Modern** uses WMP's columns (Album, #, Title, Length, Rating, Contributing artist). WMP 12's **list pane** on the right shows what's playing and what's next: the **Play** tab shows or hides it, and **Lyrics** swaps it for the lyrics.
+  - **Windows Media Player Modern** lists Album, #, Title, Length, Rating, Contributing artist. A **list pane** on the right shows what's playing and what's next: the **Play** tab shows or hides it, and **Lyrics** swaps it for the lyrics.
   - **Windows Media Player Classic** lists Title, Artist, Album, Rating, Genre, Length, with no artwork pane.
   - The iTunes and Windows Media Player sidebars drop the Tools and Music folders sections. Everything is still in the menus (Tools → Settings…), and in Skin Chooser for WMP Classic.
 - **ByteHawk Default** has a modern song list: album art beside each title with the artist underneath, roomier rows and a softer highlight.
@@ -22,11 +26,11 @@
 
 - **Interfaces.** The Modern / Classic / iTunes color styles are replaced by six interfaces. Each one changes the layout, the controls and the menus, not just the colors (**Settings → Interface**, or **View → Interface**):
   - **ByteHawk Default:** the HawkLine layout of the other Bytehawk Studio apps. A dark sidebar holds the logo, search and navigation, the page title sits on top and the player runs along the bottom. It has light and dark mode, accent colors and Album colors.
-  - **Songbird:** Mozilla Songbird's look, in its charcoal or silver skin.
-  - **iTunes Modern:** iTunes 12, with the LCD, the Library / For You / Browse / Radio tabs and back / forward arrows. Light or dark.
-  - **iTunes Classic:** iTunes 7 to 10, with brushed metal, round buttons, the source list with the artwork below it, and the bottom button bar.
-  - **Windows Media Player Modern:** WMP 12, with the breadcrumb bar, Play / Lyrics / Now Playing tabs, the command bar and glass controls with a Stop button.
-  - **Windows Media Player Classic:** WMP 9, with the blue feature taskbar and round controls.
+  - **Songbird:** glossy controls, a service pane and filter panes, in a charcoal or silver skin.
+  - **iTunes Modern:** a display panel, the Library / For You / Browse / Radio tabs and back / forward arrows. Light or dark.
+  - **iTunes Classic:** brushed metal, round buttons, the source list with the artwork below it, and the bottom button bar.
+  - **Windows Media Player Modern:** a breadcrumb bar, Play / Lyrics / Now Playing tabs, the command bar and glass controls with a Stop button.
+  - **Windows Media Player Classic:** a blue feature taskbar and round controls.
 - The menus are named the way each app named them (Controls and Advanced in iTunes, Play and Tools in Windows Media Player). A new **Tools** menu holds the Equalizer, Visualizer, Statistics, Duplicates and Missing Info. In ByteHawk Default they're all under the **Menu** button.
 - If you used Modern you now have ByteHawk Default, Classic becomes Songbird, and iTunes becomes iTunes Modern.
 - The song list fits narrow windows better: columns shrink further, and Plays and Format step aside when there isn't room.
@@ -56,7 +60,7 @@
 - **Statistics:** your library in numbers, most played songs, artists and albums, listening time by month, formats, genres and decades, and a **Year in review** for each year you listen.
 - **Duplicates:** finds songs that are in your library more than once, picks the best copy (lossless first, then the highest bitrate) and keeps it, moving plays, ratings and playlists over. The other files can go to the Recycle Bin.
 - **Missing info:** albums without artwork, genre, year or track numbers, songs without an album or artist, and titles that look like file names, each with a one-click fix (looked up online) and a Fix all.
-- **New look options:** an **iTunes** style (white, like iTunes 12) in light and dark, a choice of accent colors, and **Album colors**, which tints DiscHawk with the colors of the album that's playing (Settings → Appearance).
+- **New look options:** an **iTunes** style (bright white) in light and dark, a choice of accent colors, and **Album colors**, which tints DiscHawk with the colors of the album that's playing (Settings → Appearance).
 - **Version page:** Help → What's New (or Settings → About) shows the version you have, what's new in every release, and checks for updates. It opens by itself once after DiscHawk updates.
 
 ## 0.4.0
@@ -78,16 +82,16 @@
 - **Equalizer:** 10 bands, preamp and the usual presets (Rock, Pop, Jazz, Bass Booster and more). Button in the player bar.
 - **Last.fm scrobbling:** connect your account in Settings. DiscHawk sends "Now playing" and scrobbles each song once you've heard half of it (or 4 minutes); scrobbles made offline are sent later.
 - **Settings page:** appearance, music folders, playback, equalizer, song info & artwork, Last.fm, and about.
-- **Classic now has light and dark:** Songbird's silver-and-white look as well as the charcoal one. Choose **Modern** or **Classic**, then **Follow Windows**, **Light** or **Dark**. If you used Classic in 0.1.0, you'll get Classic in dark mode.
+- **Classic now has light and dark:** a silver-and-white look as well as the charcoal one. Choose **Modern** or **Classic**, then **Follow Windows**, **Light** or **Dark**. If you used Classic in 0.1.0, you'll get Classic in dark mode.
 - New songs in your music folders are picked up when DiscHawk starts (you can turn this off in Settings).
 
 ## 0.1.0 — first version
 
 - Add music folders (or single files, or drag them into the window). DiscHawk finds MP3, AAC/M4A, FLAC, Ogg Vorbis, Opus and WAV files, reads their tags and cover art, and keeps them in your library. Your files stay where they are.
 - Library views: Music, Recently added, Most played, and one view per music folder.
-- Songbird-style browsing: Genre, Artist and Album filter panes above a sortable song list, plus search.
+- Browsing by Genre, Artist and Album filter panes above a sortable song list, plus search.
 - Player: play/pause, next/previous, seek, volume, shuffle, repeat (all or one song). Works with your keyboard's media keys.
 - Album art pane for the song that's playing or the one you've selected.
-- Light, Dark and Classic (Songbird colors) themes, or follow Windows.
+- Light, Dark and Classic themes, or follow Windows.
 - Rescan (F5) picks up new, changed and deleted files.
 - Picks up where you left off: the last song and position are restored (paused) when you start DiscHawk.

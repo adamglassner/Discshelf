@@ -83,9 +83,9 @@ window.DSModules.settings = (ctx) => {
           <p class="set-hint set-lead">Each interface changes how DiscHawk looks and is laid out: the menus, the controls and where everything sits. Your library, playlists and settings stay the same.</p>
           <div class="style-tiles ui-tiles">${ctx.interfaces.LIST.map(interfaceTile).join('')}</div>
           ${ui.modes.length > 1
-            ? `<div class="set-row"><span class="set-text"><span class="set-label">Light or dark</span>${ui.modeNames ? `<span class="set-hint">Light is Songbird’s ${ui.modeNames.light.toLowerCase()} skin; dark is its ${ui.modeNames.dark.toLowerCase()} one.</span>` : ''}</span>
+            ? `<div class="set-row"><span class="set-text"><span class="set-label">Light or dark</span>${ui.modeNames ? `<span class="set-hint">Light is the ${ui.modeNames.light.toLowerCase()} skin; dark is the ${ui.modeNames.dark.toLowerCase()} one.</span>` : ''}</span>
               ${seg('mode', s.theme || 'system', [['system', 'Follow Windows'], ['light', ui.modeNames ? ui.modeNames.light : 'Light'], ['dark', ui.modeNames ? ui.modeNames.dark : 'Dark']])}</div>`
-            : `<div class="set-row"><span class="set-text"><span class="set-label">Light or dark</span><span class="set-hint">${esc(ui.short || ui.name)} has one look, just like the original.</span></span></div>`}
+            : `<div class="set-row"><span class="set-text"><span class="set-label">Light or dark</span><span class="set-hint">${esc(ui.short || ui.name)} has one look.</span></span></div>`}
           ${ui.accent ? `<div class="set-row"><span class="set-text"><span class="set-label">Accent color</span>
             <span class="set-hint">Used for buttons, the seek bar and the song that’s playing.</span></span>
             <div class="swatches" role="radiogroup">${ctx.colors.ACCENTS.map(([c, label]) => `<button type="button" class="swatch${c ? '' : ' theme'}" role="radio" data-accent="${c}" aria-checked="${(s.accent || '') === c}" title="${label}" style="${c ? `--sw:${c}` : ''}"></button>`).join('')}</div></div>

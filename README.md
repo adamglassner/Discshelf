@@ -15,13 +15,13 @@ A music player for the music on your computer, from Bytehawk Studio. Pick the **
 | ![RealOne](docs/screenshots/interface-realone.png) | ![Settings](docs/screenshots/settings-interfaces.png) |
 
 - **ByteHawk Default** uses HawkLine, the Bytehawk Studio layout: a dark sidebar with the logo, search and menu on the left, the page title on top, a modern song list with album art, and the player along the bottom. Light or dark, with a choice of accent colors or **Album colors**.
-- **Songbird**: Mozilla Songbird's layout, with glossy controls, the service pane and the Genre / Artist / Album filter panes (only Songbird has them), in its charcoal or silver skin.
-- **iTunes Modern**: iTunes 12, with the LCD up top, the Library / For You / Browse / Radio tabs, back and forward arrows, and a clean sidebar. Light or dark.
-- **iTunes Classic**: iTunes 7 to 10, with brushed metal, round buttons, the source list with the artwork under it, and the + / shuffle / repeat bar along the bottom.
-- **Windows Media Player Modern**: WMP 12 from Windows 7, with the breadcrumb bar, the Play / Lyrics / Now Playing tabs, the command bar, WMP's columns, the list pane on the right, and the glass controls along the bottom (Stop included).
-- **RealPlayer**: RealPlayer 8, with graphite metal, big round silver buttons, the Title / Author clip display and the **Channels** bar, where your radio favorites become preset buttons.
-- **RealOne**: RealOne Player, dark charcoal and blue, with My Library / Albums / Artists / Radio / Guide tabs and the Now Playing list on the right.
-- **Windows Media Player Classic**: WMP 9 from Windows XP, with the blue feature taskbar (Now Playing, Media Library, Radio Tuner, Skin Chooser…) and the round controls along the bottom.
+- **Songbird**: glossy controls, a service pane and the Genre / Artist / Album filter panes (only this interface has them), in a charcoal or silver skin.
+- **iTunes Modern**: a display panel up top, Library / For You / Browse / Radio tabs, back and forward arrows, and a clean sidebar. Light or dark.
+- **iTunes Classic**: brushed metal, round buttons, a source list with the artwork under it, and a + / shuffle / repeat bar along the bottom.
+- **Windows Media Player Modern**: a breadcrumb bar, Play / Lyrics / Now Playing tabs, a command bar, a list pane on the right, and glass controls along the bottom (Stop included).
+- **RealPlayer**: graphite metal, big round silver buttons, a Title / Author clip display and a **Channels** bar, where your radio favorites become preset buttons.
+- **RealOne**: dark charcoal and blue, with My Library / Albums / Artists / Radio / Guide tabs and a Now Playing list on the right.
+- **Windows Media Player Classic**: a blue feature taskbar (Now Playing, Media Library, Radio Tuner, Skin Chooser…) and round controls along the bottom.
 
 | Albums | Artists | Radio |
 |---|---|---|
@@ -45,7 +45,7 @@ The builds aren't code-signed yet, so Windows SmartScreen may say it "protected 
 - **Add music:** choose music folders (**File → Add Folder**, Ctrl+O), add single files, or drag folders and songs into the window. DiscHawk finds **MP3, AAC (M4A), FLAC, Ogg Vorbis, Opus and WAV** files, reads their tags and cover art (embedded, or `cover.jpg` / `folder.jpg` next to the music) and adds them to your library. Your files stay where they are. New songs are picked up when DiscHawk starts, or press **F5**.
 - **Library:** Songs, Artists, Albums, Recently added, Most played, Radio, and one entry for each music folder.
 - **Artists:** every artist with a photo; an artist page with their albums and songs, plus a bio and similar artists from Last.fm.
-- **Albums:** an iTunes-style grid with Recently Added along the top and all your albums below. Open an album for its artwork and song list, then Play or Shuffle it.
+- **Albums:** a grid with Recently Added along the top and all your albums below. Open an album for its artwork and song list, then Play or Shuffle it.
 - **Songs:** Genre → Artist → Album filter panes, a sortable song list (click a column header) and search (Ctrl+F).
 - **Play:** double-click a song or press Enter. Play/pause, next/previous, seek, volume, shuffle, and repeat (all or one song). Your keyboard's media keys work too.
 - **Playlists:** make them in the sidebar (Ctrl+N), drag songs, albums or artists onto them, drag to reorder, and import or export .m3u / .m3u8 files.
