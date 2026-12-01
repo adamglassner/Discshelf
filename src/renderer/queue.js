@@ -74,7 +74,7 @@ window.DSModules.queue = (ctx) => {
     const dur = next.reduce((s, t) => s + (t.duration || 0), 0);
     const cur = state.current;
     panel.innerHTML = `
-      <div class="q-head"><h2>${docked ? 'Play list' : 'Up Next'}</h2>
+      <div class="q-head"><h2>${docked ? (ctx.interfaces && ctx.interfaces.current().id === 'realone' ? 'Now Playing' : 'Play list') : 'Up Next'}</h2>
         <button type="button" class="linkbtn" id="q-clear"${next.length ? '' : ' hidden'}>Clear</button>
         ${docked ? '' : `<button type="button" class="ibtn small" id="q-close" aria-label="Close">${I.close}</button>`}</div>
       ${cur ? `<div class="q-now"><div class="q-label">Now playing</div>${row(cur, 0, 'now')}</div>` : ''}

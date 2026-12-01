@@ -37,6 +37,16 @@ window.DSModules.interfaces = (ctx) => {
       modes: ['light'], artPane: false,
       menus: [['file', 'File'], ['view', 'View'], ['playback', 'Play'], ['tools', 'Tools'], ['help', 'Help']],
     },
+    {
+      id: 'realplayer', name: 'RealPlayer', blurb: 'RealPlayer 8: graphite metal, big round buttons, the clip info display and the Channels bar.',
+      modes: ['light'], artPane: false,
+      menus: [['file', 'File'], ['view', 'View'], ['playback', 'Play'], ['tools', 'Favorites'], ['help', 'Help']],
+    },
+    {
+      id: 'realone', name: 'RealOne', blurb: 'RealOne Player: dark charcoal and blue, the tabs up top and the Now Playing list on the right.',
+      modes: ['dark'], artPane: false, listPane: true,
+      menus: [['file', 'File'], ['view', 'View'], ['playback', 'Play'], ['tools', 'Tools'], ['help', 'Help']],
+    },
   ];
   const byId = new Map(LIST.map((u) => [u.id, u]));
   const current = () => byId.get(state.settings.style) || LIST[0];
@@ -103,17 +113,28 @@ window.DSModules.interfaces = (ctx) => {
       + '<div class="wc-logo">' + mark + '<span>DiscHawk</span></div>'), $('#main'));
     app.insertBefore(el('div', 'wc-head', 'ui-only wmc', '<span class="wc-head-title" id="wc-head-title">Media Library</span><span class="wc-spacer"></span>'), $('#main'));
 
-    // Stop button: the Windows Media Player interfaces have one.
+    // RealPlayer 8: the clip info labels in the display, and the Channels bar under the player.
+    $('.fp-main').prepend(el('div', 'rp-labels', 'ui-only rp', '<span>Title:</span><span>Author:</span>'));
+    app.insertBefore(el('nav', 'rp-channels', 'ui-only rp', ''), $('#main'));
+
+    // RealOne: the tabs across the top.
+    app.insertBefore(el('nav', 'ro-tabs', 'ui-only ro', `
+      <div class="ro-tablist" role="tablist">${[['music', 'My Library'], ['albums', 'Albums'], ['artists', 'Artists'], ['radio', 'Radio'], ['stats', 'Guide']]
+        .map(([go, l]) => `<button type="button" role="tab" data-go="${go}">${esc(l)}</button>`).join('')}</div>
+      <button type="button" class="ro-np" data-cmd="toggleQueue">${I.queue}<span>Now Playing</span></button>`), $('#main'));
+
+    // Stop button: the Windows Media Player and Real interfaces have one.
     const stop = el('button', 'btn-stop', 'tbtn ui-only wm', I.stop);
     stop.type = 'button'; stop.title = 'Stop'; stop.setAttribute('aria-label', 'Stop');
     $('#btn-prev').before(stop);
 
     // One click handler for all of them.
     document.addEventListener('click', (e) => {
-      const b = e.target.closest('.ui-only [data-go], .ui-only[data-go], .ui-only [data-cmd], .ui-only[data-cmd]');
+      const b = e.target.closest('.ui-only [data-go], .ui-only[data-go], .ui-only [data-cmd], .ui-only[data-cmd], .ui-only [data-channel]');
       if (!b) return;
       if (b.dataset.go) { ctx.setView(b.dataset.go); return; }
       const c = b.dataset.cmd;
+      if (b.dataset.channel !== undefined) { const favs = state.settings.radioFavorites || []; const st = favs[parseInt(b.dataset.channel, 10)]; if (st) ctx.playRadio(st, favs); return; }
       if (c === 'back' || c === 'forward') { ctx.historyStep(c === 'back' ? -1 : 1); return; }
       if (c === 'showArtPane') { ctx.runCommand({ name: 'showArtPane', arg: !ctx.artVisible() }); return; }
       if (c === 'addMusic') { ctx.api.popupMenu('file', b.getBoundingClientRect().left, b.getBoundingClientRect().bottom + 2); return; }
@@ -145,6 +166,8 @@ window.DSModules.interfaces = (ctx) => {
       moveTo(search, $('#wm-tools'));
     } else if (id === 'wmp-classic') {
       moveTo(search, $('#wc-head'));
+    } else if (id === 'realone') {
+      moveTo(search, $('#ro-tabs'), $('#ro-tabs .ro-np'));
     }
   }
 
@@ -185,11 +208,26 @@ window.DSModules.interfaces = (ctx) => {
     if (wch) wch.textContent = v === 'radio' ? 'Radio Tuner' : v === 'settings' ? 'Skin Chooser & Options' : `Media Library · ${label}`;
     const tab = v === 'radio' ? 'radio' : v === 'stats' ? 'stats' : v === 'albums' ? 'albums' : 'music';
     for (const b of document.querySelectorAll('#it-nav .it-tabs [data-go]')) b.setAttribute('aria-selected', String(b.dataset.go === tab));
+    for (const b of document.querySelectorAll('#ro-tabs [data-go]')) b.setAttribute('aria-selected', String(b.dataset.go === v || (b.dataset.go === 'music' && tab === 'music' && v !== 'stats')));
+    renderChannels();
     for (const b of document.querySelectorAll('#wc-taskbar [data-go]')) {
       const on = b.dataset.go === v || (b.dataset.go === 'music' && !['albums', 'artists', 'radio', 'stats', 'missing', 'settings', 'dupes', 'version'].includes(v));
       b.classList.toggle('on', on);
     }
   }
 
-  return { LIST, byId, current, build, apply, onView };
+  /** RealPlayer's Channels bar: your radio favorites as preset buttons, then the library. */
+  function renderChannels() {
+    const bar = $('#rp-channels');
+    if (!bar || document.documentElement.dataset.ui !== 'realplayer') return;
+    const favs = (state.settings.radioFavorites || []).slice(0, 8);
+    const playing = state.radio && state.radio.station.id;
+    bar.innerHTML = `<span class="rp-ch-label">Channels</span>${favs.length
+      ? favs.map((s, i) => `<button type="button" class="rp-ch${s.id === playing ? ' on' : ''}" data-channel="${i}" title="${esc(s.name)}">${s.favicon ? `<img src="${esc(s.favicon)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}<span>${esc(s.name)}</span></button>`).join('')
+      : '<button type="button" class="rp-ch empty" data-go="radio"><span>Star radio stations to put them here</span></button>'}
+      <span class="rp-ch-gap"></span>
+      ${[['music', 'Songs'], ['albums', 'Albums'], ['artists', 'Artists'], ['radio', 'Radio']].map(([go, l]) => `<button type="button" class="rp-ch lib${state.view === go ? ' on' : ''}" data-go="${go}"><span>${l}</span></button>`).join('')}`;
+  }
+
+  return { LIST, byId, current, build, apply, onView, renderChannels };
 };

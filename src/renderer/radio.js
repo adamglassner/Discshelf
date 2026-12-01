@@ -138,6 +138,7 @@ window.DSModules.radio = (ctx) => {
   }
 
   function refreshPlaying() {
+    if (ctx.interfaces) ctx.interfaces.renderChannels();
     if ($('#radio-view').hidden || !$('#radio-view').dataset.built) return;
     renderSaved();
     renderResults();

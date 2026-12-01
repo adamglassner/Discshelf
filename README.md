@@ -9,14 +9,18 @@ A music player for the music on your computer, from Bytehawk Studio. Pick the **
 | ![Songbird](docs/screenshots/interface-songbird.png) | ![iTunes Modern](docs/screenshots/interface-itunes-modern.png) |
 | **iTunes Classic** | **Windows Media Player Modern** |
 | ![iTunes Classic](docs/screenshots/interface-itunes-classic.png) | ![Windows Media Player Modern](docs/screenshots/interface-wmp-modern.png) |
-| **Windows Media Player Classic** | **Choosing an interface** |
-| ![Windows Media Player Classic](docs/screenshots/interface-wmp-classic.png) | ![Settings](docs/screenshots/settings-interfaces.png) |
+| **Windows Media Player Classic** | **RealPlayer** |
+| ![Windows Media Player Classic](docs/screenshots/interface-wmp-classic.png) | ![RealPlayer](docs/screenshots/interface-realplayer.png) |
+| **RealOne** | **Choosing an interface** |
+| ![RealOne](docs/screenshots/interface-realone.png) | ![Settings](docs/screenshots/settings-interfaces.png) |
 
 - **ByteHawk Default** uses HawkLine, the Bytehawk Studio layout: a dark sidebar with the logo, search and menu on the left, the page title on top, a modern song list with album art, and the player along the bottom. Light or dark, with a choice of accent colors or **Album colors**.
 - **Songbird**: Mozilla Songbird's layout, with glossy controls, the service pane and the Genre / Artist / Album filter panes (only Songbird has them), in its charcoal or silver skin.
 - **iTunes Modern**: iTunes 12, with the LCD up top, the Library / For You / Browse / Radio tabs, back and forward arrows, and a clean sidebar. Light or dark.
 - **iTunes Classic**: iTunes 7 to 10, with brushed metal, round buttons, the source list with the artwork under it, and the + / shuffle / repeat bar along the bottom.
 - **Windows Media Player Modern**: WMP 12 from Windows 7, with the breadcrumb bar, the Play / Lyrics / Now Playing tabs, the command bar, WMP's columns, the list pane on the right, and the glass controls along the bottom (Stop included).
+- **RealPlayer**: RealPlayer 8, with graphite metal, big round silver buttons, the Title / Author clip display and the **Channels** bar, where your radio favorites become preset buttons.
+- **RealOne**: RealOne Player, dark charcoal and blue, with My Library / Albums / Artists / Radio / Guide tabs and the Now Playing list on the right.
 - **Windows Media Player Classic**: WMP 9 from Windows XP, with the blue feature taskbar (Now Playing, Media Library, Radio Tuner, Skin Chooser…) and the round controls along the bottom.
 
 | Albums | Artists | Radio |
@@ -58,7 +62,7 @@ The builds aren't code-signed yet, so Windows SmartScreen may say it "protected 
 - **Radio:** live stations from around the world (Radio Browser directory): top stations by country, genres, search, and favorites. Shows the song the station is playing.
 - **Get Info** (Ctrl+I, or right-click a song or album): edit song details and artwork yourself, or look them up on iTunes and Deezer. Using an album result also gives each song its title and track number from the album's track list. **File → Find Missing Album Artwork** fills in covers for your whole library. Changes are saved into the music files (MP3, FLAC, M4A, Ogg, Opus, WAV); each file is checked after writing before it replaces the original. You can turn this off in Settings.
 - **Last.fm:** connect your account in **Settings** to scrobble what you play, including songs on the radio when the station says what's playing.
-- **Interfaces:** ByteHawk Default, Songbird, iTunes Modern, iTunes Classic, Windows Media Player Modern and Windows Media Player Classic (**Settings → Interface**, or **View → Interface**).
+- **Interfaces:** ByteHawk Default, Songbird, iTunes Modern, iTunes Classic, Windows Media Player Modern, Windows Media Player Classic, RealPlayer and RealOne (**Settings → Interface**, or **View → Interface**).
 - **What's new:** **Help → What's New** shows your version, the changes in every release, and checks for updates.
 
 Apple Lossless (ALAC) files are added to the library, but they can't be played yet.

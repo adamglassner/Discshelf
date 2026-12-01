@@ -133,7 +133,7 @@ const EQ_BANDS = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
 const DEFAULT_SETTINGS = {
   artPaneUi: {}, // per interface: is the album art pane open?
   wmListPane: true, // Windows Media Player Modern: show the list pane (Up Next) on the right
-  style: 'bytehawk', // interface: bytehawk | songbird | itunes-modern | itunes-classic | wmp-modern | wmp-classic
+  style: 'bytehawk', // interface: bytehawk | songbird | itunes-modern | itunes-classic | wmp-modern | wmp-classic | realplayer | realone
   theme: 'system', // system | light | dark  (light/dark mode)
   eq: { enabled: false, preset: 'Flat', preamp: 0, bands: EQ_BANDS.map(() => 0) },
   rescanOnStart: true,
@@ -369,13 +369,14 @@ function command(name, arg) {
 const INTERFACES = [
   ['bytehawk', 'ByteHawk Default'], ['songbird', 'Songbird'], ['itunes-modern', 'iTunes Modern'], ['itunes-classic', 'iTunes Classic'],
   ['wmp-modern', 'Windows Media Player Modern'], ['wmp-classic', 'Windows Media Player Classic'],
+  ['realplayer', 'RealPlayer'], ['realone', 'RealOne'],
 ];
 
 /** Mirrors artVisible() in the window: each interface remembers whether its art pane is open. */
 function artPaneShown() {
   const own = (settings.artPaneUi || {})[settings.style];
   if (own !== undefined) return !!own;
-  return !['itunes-modern', 'wmp-modern', 'wmp-classic'].includes(settings.style);
+  return !['itunes-modern', 'wmp-modern', 'wmp-classic', 'realplayer', 'realone'].includes(settings.style);
 }
 
 function buildMenu(name) {
@@ -413,7 +414,7 @@ function buildMenu(name) {
       { label: 'Light / Dark', submenu: modes },
       { type: 'separator' },
       { label: 'Filter Panes (Genre, Artist, Album)', type: 'checkbox', enabled: settings.style === 'songbird', checked: settings.style === 'songbird' && settings.showFilters, click: (i) => command('showFilters', i.checked) },
-      { label: settings.style === 'wmp-modern' ? 'Album Art Pane (instead of the list pane)' : 'Album Art Pane', type: 'checkbox', checked: artPaneShown(), click: (i) => command('showArtPane', i.checked) },
+      { label: ['wmp-modern', 'realone'].includes(settings.style) ? 'Album Art Pane (instead of the list pane)' : 'Album Art Pane', type: 'checkbox', checked: artPaneShown(), click: (i) => command('showArtPane', i.checked) },
       { label: 'Lyrics', accelerator: 'CmdOrCtrl+Shift+L', click: () => command('showLyrics') },
       { label: 'Visualizer', accelerator: 'CmdOrCtrl+Shift+V', click: () => command('visualizer') },
       { type: 'separator' },

@@ -1252,6 +1252,7 @@
     updateLoveButton();
     mods.colors.update();
     mods.visualizer.refresh();
+    mods.interfaces.renderChannels();
 
     if ('mediaSession' in navigator) {
       navigator.mediaSession.metadata = new MediaMetadata({

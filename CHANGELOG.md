@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0
+
+- **Two new interfaces** (Settings → Interface, or View → Interface):
+  - **RealPlayer:** the RealPlayer 8 look, with a graphite metal player, big round silver buttons and Stop. The dark clip-info display shows Title and Author. The **Channels** bar under the player turns your radio favorites into one-click preset buttons, next to Songs / Albums / Artists / Radio. The menus include **Favorites**, and the columns are #, Title, Artist, Album, Genre, Length.
+  - **RealOne:** the RealOne Player look, in dark charcoal and blue. It has a glowing blue Play button and tabs across the top (My Library, Albums, Artists, Radio, Guide). The **Now Playing** list is docked on the right (the Now Playing button shows or hides it), and the columns are Title, Artist, Album, Genre, Length, Rating.
+
 ## 0.8.1
 
 - **Each interface shows only what its app had.** The Genre / Artist / Album panes are only in **Songbird** now.
